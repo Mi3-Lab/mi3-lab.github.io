@@ -1,0 +1,520 @@
+---
+layout: default
+title: IV 2027 Workshop on Intelligent Vehicles in Unstructured Environments
+---
+
+<style>
+.workshop-hero {
+  background: linear-gradient(135deg, var(--primary-color) 0%, #004080 100%);
+  color: white;
+  padding: 60px 0 50px;
+  margin-bottom: 0;
+}
+.workshop-hero h1 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 10px;
+}
+.workshop-hero .workshop-subtitle {
+  font-size: 1.05rem;
+  color: var(--secondary-color);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.workshop-hero .workshop-date {
+  font-size: 0.95rem;
+  opacity: 0.85;
+}
+.workshop-nav {
+  background: var(--primary-color);
+  border-top: 1px solid rgba(255,255,255,0.1);
+  position: sticky;
+  top: var(--header-height);
+  z-index: 100;
+}
+.workshop-nav ul {
+  list-style: none;
+  display: flex;
+  gap: 0;
+  padding: 0;
+  margin: 0;
+  overflow-x: auto;
+}
+.workshop-nav ul li a {
+  display: block;
+  padding: 14px 20px;
+  color: rgba(255,255,255,0.8);
+  font-size: 0.88rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color var(--transition), background var(--transition);
+}
+.workshop-nav ul li a:hover {
+  color: white;
+  background: rgba(255,255,255,0.08);
+}
+.workshop-section {
+  padding: 50px 0 20px;
+  scroll-margin-top: calc(var(--header-height) + 50px);
+}
+.workshop-section h2 {
+  color: var(--primary-color);
+  font-size: 1.4rem;
+  border-bottom: 2px solid var(--secondary-color);
+  padding-bottom: 10px;
+  margin-bottom: 24px;
+}
+.workshop-section p {
+  color: var(--text-color);
+  line-height: 1.75;
+  margin-bottom: 16px;
+}
+.workshop-section ul.plain-list {
+  margin: 0 0 16px 1.2em;
+  line-height: 1.75;
+  color: var(--text-color);
+}
+.topics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+  margin-top: 8px;
+}
+.topic-item {
+  background: var(--bg-light);
+  border-left: 3px solid var(--secondary-color);
+  border-radius: 4px;
+  padding: 10px 14px;
+  font-size: 0.92rem;
+  color: var(--text-color);
+}
+.tba-box {
+  background: var(--bg-light);
+  border: 1px dashed var(--border-color);
+  border-radius: 8px;
+  padding: 28px;
+  text-align: center;
+  color: var(--text-light);
+  font-size: 0.95rem;
+}
+.organizers-group {
+  margin-bottom: 32px;
+}
+.organizers-group h3 {
+  font-size: 1rem;
+  color: var(--primary-color);
+  margin-bottom: 14px;
+}
+.organizer-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+}
+.organizer-card {
+  background: var(--bg-light);
+  border-radius: 6px;
+  padding: 12px 16px;
+  font-size: 0.9rem;
+}
+.organizer-card .org-name {
+  font-weight: 600;
+  color: var(--primary-color);
+}
+.organizer-card .org-affil {
+  color: var(--text-light);
+  font-size: 0.85rem;
+  margin-top: 2px;
+}
+.challenge-callout {
+  background: linear-gradient(135deg, #003366 0%, #004080 100%);
+  color: white;
+  border-radius: 10px;
+  padding: 30px 32px;
+  margin: 8px 0 24px;
+}
+.challenge-callout h3 {
+  color: var(--secondary-color);
+  margin-bottom: 10px;
+  font-size: 1.1rem;
+}
+.challenge-callout p {
+  color: rgba(255,255,255,0.9);
+  margin-bottom: 16px;
+}
+.challenge-callout a.btn {
+  display: inline-block;
+  background: var(--secondary-color);
+  color: var(--primary-color);
+  font-weight: 700;
+  padding: 10px 22px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  transition: opacity var(--transition);
+}
+.challenge-callout a.btn:hover { opacity: 0.85; }
+.contact-box {
+  background: var(--bg-light);
+  border-radius: 8px;
+  padding: 18px 22px;
+  font-size: 0.95rem;
+  color: var(--text-color);
+}
+.schedule-note {
+  background: var(--bg-light);
+  border-left: 3px solid var(--secondary-color);
+  border-radius: 4px;
+  padding: 10px 16px;
+  font-size: 0.88rem;
+  color: var(--text-light);
+  margin-bottom: 20px;
+}
+.schedule-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.schedule-table tr {
+  border-bottom: 1px solid var(--border-color);
+}
+.schedule-table tr:last-child {
+  border-bottom: none;
+}
+.schedule-table tr:hover {
+  background: var(--bg-light);
+}
+.schedule-table td {
+  padding: 13px 12px;
+  vertical-align: top;
+  font-size: 0.92rem;
+}
+.schedule-time {
+  white-space: nowrap;
+  font-weight: 600;
+  color: var(--primary-color);
+  width: 130px;
+  font-variant-numeric: tabular-nums;
+}
+.schedule-type {
+  width: 140px;
+}
+.schedule-badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.badge-welcome   { background: #e8f0fe; color: #1a56db; }
+.badge-talk      { background: #fef3c7; color: #92400e; }
+.badge-break     { background: #f3f4f6; color: #6b7280; }
+.badge-challenge { background: #d1fae5; color: #065f46; }
+.badge-oral      { background: #ede9fe; color: #5b21b6; }
+.badge-poster    { background: #fee2e2; color: #991b1b; }
+.schedule-title {
+  font-weight: 500;
+  color: var(--text-color);
+}
+.history-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+.history-card {
+  background: var(--bg-light);
+  border-radius: 8px;
+  padding: 18px 20px;
+  font-size: 0.92rem;
+  color: var(--text-color);
+  line-height: 1.65;
+}
+.history-card h3 {
+  font-size: 1rem;
+  color: var(--primary-color);
+  margin-bottom: 8px;
+}
+@media (max-width: 640px) {
+  .schedule-type { display: none; }
+  .schedule-time { width: auto; }
+}
+</style>
+
+<div class="workshop-hero">
+  <div class="container">
+    <p class="workshop-subtitle">Workshop at the IEEE Intelligent Vehicles Symposium 2027 &mdash; Perth, Australia</p>
+    <h1>Intelligent Vehicles in Unstructured Environments:<br>Multimodal AI for Safe, Trustworthy, Human-Interactive Systems</h1>
+    <p class="workshop-date">Half day &nbsp;&bull;&nbsp; Hybrid (in person with live streaming and remote Q&amp;A) &nbsp;&bull;&nbsp; Date and room to be announced</p>
+  </div>
+</div>
+
+<nav class="workshop-nav">
+  <div class="container">
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#topics">Topics</a></li>
+      <li><a href="#speakers">Speakers</a></li>
+      <li><a href="#challenge">Challenge</a></li>
+      <li><a href="#schedule">Schedule</a></li>
+      <li><a href="#materials">Papers &amp; Recordings</a></li>
+      <li><a href="#organizers">Organizers</a></li>
+      <li><a href="#history">Past Editions</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container">
+
+  <section class="workshop-section" id="about">
+    <h2>About the Workshop</h2>
+    <p>
+      Intelligent vehicles are increasingly deployed beyond the well-marked roads for which most perception and planning systems were designed. In unstructured environments, rules and maps alone cannot specify safe behavior. Human input becomes essential: a passenger's spoken instruction, a traffic officer's gesture, or a driver's gaze can resolve ambiguity that sensors cannot.
+    </p>
+    <p>
+      This half-day workshop unites two established communities: the <strong>ITSIVUE</strong> series on intelligent transportation in unstructured environments, and the <strong>VALOR / VL-IIV</strong> workshops on vision, language, and multimodal human instructions for interactive vehicles. The two themes are complementary. Unstructured environments are exactly where open-vocabulary perception, commonsense reasoning, and human guidance are most needed. Conversely, instruction-following and language-grounded driving models are mostly trained and evaluated on structured urban data, and their robustness in unstructured settings is largely untested.
+    </p>
+    <p>
+      The workshop asks: <em>how can multimodal AI and human interaction make intelligent vehicles safe and trustworthy where structure cannot be assumed?</em> The program features invited keynotes, peer-reviewed contributed papers, a dedicated poster session, and the doScenes and doPlan Instructed Driving Challenge. The hybrid format especially welcomes researchers from regions where unstructured driving is the everyday norm.
+    </p>
+  </section>
+
+  <section class="workshop-section" id="topics">
+    <h2>Topics of Interest</h2>
+    <p>We invite contributions on topics including, but not limited to:</p>
+    <div class="topics-grid">
+      <div class="topic-item">Scene understanding, open-vocabulary detection, and drivable-area estimation on unstructured roads</div>
+      <div class="topic-item">Vision-language(-action) and foundation models for driving</div>
+      <div class="topic-item">Instruction-conditioned planning and human-in-the-loop autonomy</div>
+      <div class="topic-item">Multimodal grounding of speech, gesture, and gaze (e.g., traffic-officer gestures)</div>
+      <div class="topic-item">Intent and behavior prediction of vehicles, two-wheelers, VRUs, and animals</div>
+      <div class="topic-item">Driver and rider monitoring; advanced rider assistance for two-wheelers</div>
+      <div class="topic-item">Control transitions, takeover, and explainability</div>
+      <div class="topic-item">Safety, trust, and transparency in human-interactive systems</div>
+      <div class="topic-item">Assistive mobility for aging, visually- and hearing-impaired users</div>
+      <div class="topic-item">Emerging sensors and fusion in harsh and degraded conditions</div>
+      <div class="topic-item">V2X and infrastructure in low-resource settings</div>
+      <div class="topic-item">Datasets, benchmarks, and metrics for unstructured and interactive driving</div>
+    </div>
+    <p style="margin-top:20px;">
+      Contributed papers are peer reviewed. The call for papers, submission instructions, and important dates will be posted here.
+    </p>
+  </section>
+
+  <section class="workshop-section" id="speakers">
+    <h2>Invited Speakers</h2>
+    <div class="tba-box">
+      Three keynote speakers, drawn from foundation-model research and from systems for unstructured roads, will be announced soon.
+    </div>
+  </section>
+
+  <section class="workshop-section" id="challenge">
+    <h2>doScenes and doPlan Instructed Driving Challenge</h2>
+    <div class="challenge-callout">
+      <h3>Trajectory prediction and planning conditioned on natural-language human instructions</h3>
+      <p>
+        The challenge evaluates how well models predict and plan vehicle trajectories when given human driving instructions. Instructions are human-generated and labeled by multiple annotators, so the same maneuver is described in many different ways.
+      </p>
+      <p>
+        Teams present their approaches during a dedicated challenge session with Q&amp;A and open discussion, and challenge entries are also shown in the poster session. Results will be posted on this page and on the challenge website.
+      </p>
+      <a href="/doScenes_challenge" class="btn">View Challenge Details &rarr;</a>
+    </div>
+  </section>
+
+  <section class="workshop-section" id="schedule">
+    <h2>Tentative Schedule</h2>
+    <p class="schedule-note">Half-day workshop. Times are tentative and will be aligned with the IEEE IV 2027 break schedule.</p>
+    <table class="schedule-table">
+      <tbody>
+        <tr>
+          <td class="schedule-time">13:00&ndash;13:10</td>
+          <td class="schedule-type"><span class="schedule-badge badge-welcome">Welcome</span></td>
+          <td><div class="schedule-title">Opening remarks and workshop overview</div></td>
+        </tr>
+        <tr>
+          <td class="schedule-time">13:10&ndash;13:45</td>
+          <td class="schedule-type"><span class="schedule-badge badge-talk">Keynote</span></td>
+          <td><div class="schedule-title">Invited Talk 1 + Q&amp;A</div></td>
+        </tr>
+        <tr>
+          <td class="schedule-time">13:45&ndash;14:20</td>
+          <td class="schedule-type"><span class="schedule-badge badge-talk">Keynote</span></td>
+          <td><div class="schedule-title">Invited Talk 2 + Q&amp;A</div></td>
+        </tr>
+        <tr>
+          <td class="schedule-time">14:20&ndash;14:55</td>
+          <td class="schedule-type"><span class="schedule-badge badge-talk">Keynote</span></td>
+          <td><div class="schedule-title">Invited Talk 3 + Q&amp;A</div></td>
+        </tr>
+        <tr>
+          <td class="schedule-time">14:55&ndash;15:10</td>
+          <td class="schedule-type"><span class="schedule-badge badge-break">Break</span></td>
+          <td><div class="schedule-title">Coffee break</div></td>
+        </tr>
+        <tr>
+          <td class="schedule-time">15:10&ndash;15:45</td>
+          <td class="schedule-type"><span class="schedule-badge badge-poster">Posters</span></td>
+          <td><div class="schedule-title">Poster session: accepted papers and challenge entries</div></td>
+        </tr>
+        <tr>
+          <td class="schedule-time">15:45&ndash;16:15</td>
+          <td class="schedule-type"><span class="schedule-badge badge-challenge">Challenge</span></td>
+          <td><div class="schedule-title">doScenes and doPlan Challenge presentations, Q&amp;A, and discussion</div></td>
+        </tr>
+        <tr>
+          <td class="schedule-time">16:15&ndash;17:00</td>
+          <td class="schedule-type"><span class="schedule-badge badge-oral">Papers</span></td>
+          <td><div class="schedule-title">Invited paper presentations + Q&amp;A</div></td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="margin-top:20px;">
+      The workshop is hybrid: talks are streamed live, remote attendees can ask questions alongside the room, and presenters who cannot travel to Perth may present remotely.
+    </p>
+  </section>
+
+  <section class="workshop-section" id="materials">
+    <h2>Papers, Slides, and Recordings</h2>
+    <p>
+      After the workshop, this page will host the final program, accepted papers (with author permission), slides, and recordings of talks (with speaker consent). These materials will remain online after the event.
+    </p>
+    <div class="tba-box">Materials will be posted after the workshop.</div>
+  </section>
+
+  <section class="workshop-section" id="organizers">
+    <h2>Organizers</h2>
+
+    <div class="organizers-group">
+      <h3>Lead Organizers</h3>
+      <div class="organizer-list">
+        <div class="organizer-card">
+          <div class="org-name">Prof. Mohan Trivedi</div>
+          <div class="org-affil">UC San Diego (USA)</div>
+        </div>
+        <div class="organizer-card">
+          <div class="org-name">Prof. Ayesha Choudhary</div>
+          <div class="org-affil">Jawaharlal Nehru University (India)</div>
+        </div>
+        <div class="organizer-card">
+          <div class="org-name">Prof. S. Indu</div>
+          <div class="org-affil">Delhi Technological University (India)</div>
+        </div>
+        <div class="organizer-card">
+          <div class="org-name">Prof. Kangwon Lee</div>
+          <div class="org-affil">Tech University of Korea (South Korea)</div>
+        </div>
+        <div class="organizer-card">
+          <div class="org-name">Abhijit Sarkar, PhD</div>
+          <div class="org-affil">Virginia Tech Transportation Institute (USA)</div>
+        </div>
+        <div class="organizer-card">
+          <div class="org-name">Prof. Ross Greer</div>
+          <div class="org-affil">UC Merced (USA)</div>
+        </div>
+        <div class="organizer-card">
+          <div class="org-name">Walter Zimmer</div>
+          <div class="org-affil">University of Sydney (Australia) / UCLA (USA)</div>
+        </div>
+        <div class="organizer-card">
+          <div class="org-name">Max Ronecker</div>
+          <div class="org-affil">TU Graz (Austria)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="organizers-group">
+      <h3>Student Organizers</h3>
+      <div class="organizer-list">
+        <div class="organizer-card">
+          <div class="org-name">Kianna Ng</div>
+          <div class="org-affil">UC Merced</div>
+        </div>
+        <div class="organizer-card">
+          <div class="org-name">Angel Martinez</div>
+          <div class="org-affil">UC Merced</div>
+        </div>
+        <div class="organizer-card">
+          <div class="org-name">Wesley Maia</div>
+          <div class="org-affil">UC Merced</div>
+        </div>
+        <div class="organizer-card">
+          <div class="org-name">Maitrayee Keskar</div>
+          <div class="org-affil">UC Merced</div>
+        </div>
+        <div class="organizer-card">
+          <div class="org-name">Parthib Roy</div>
+          <div class="org-affil">UC Merced</div>
+        </div>
+        <div class="organizer-card">
+          <div class="org-name">Erika Maquiling</div>
+          <div class="org-affil">UC Merced</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="organizers-group">
+      <h3>Challenge Organizers</h3>
+      <div class="organizer-list">
+        <div class="organizer-card">
+          <div class="org-name">Giovanni Tapia Lopez</div>
+          <div class="org-affil">UC Merced</div>
+        </div>
+        <div class="organizer-card">
+          <div class="org-name">Samir Ahmed</div>
+          <div class="org-affil">UC Merced</div>
+        </div>
+        <div class="organizer-card">
+          <div class="org-name">Shaaz Saleem</div>
+          <div class="org-affil">UC Merced</div>
+        </div>
+        <div class="organizer-card">
+          <div class="org-name">Devin Dhami</div>
+          <div class="org-affil">UC Merced</div>
+        </div>
+        <div class="organizer-card">
+          <div class="org-name">Marcus Blennemann</div>
+          <div class="org-affil">UC San Diego</div>
+        </div>
+        <div class="organizer-card">
+          <div class="org-name">Yash Tandon</div>
+          <div class="org-affil">UC San Diego</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="workshop-section" id="history">
+    <h2>Past Editions</h2>
+    <p>This workshop merges two established organizing teams.</p>
+    <div class="history-grid">
+      <div class="history-card">
+        <h3>ITSIVUE</h3>
+        Intelligent Transportation Systems and Intelligent Vehicles in Unstructured Environments. Editions at IEEE IV
+        <a href="https://sites.google.com/view/itsivue-2020/" target="_blank" rel="noopener">2020</a>,
+        <a href="https://sites.google.com/view/itsivue-2021" target="_blank" rel="noopener">2021</a>,
+        <a href="https://sites.google.com/view/itsivue2022/" target="_blank" rel="noopener">2022</a>, and
+        <a href="https://sites.google.com/view/itsivue2024/" target="_blank" rel="noopener">2024</a>, and at IEEE ITSC
+        <a href="https://sites.google.com/view/itsivue2025/home" target="_blank" rel="noopener">2025</a>.
+      </div>
+      <div class="history-card">
+        <h3>VALOR / VL-IIV</h3>
+        Workshops on vision- and language-oriented representations and multimodal human instructions for intelligent vehicles, 2024&ndash;2026, including
+        <a href="https://sites.google.com/view/valor-workshop/past-editions/2024-itsc-edition" target="_blank" rel="noopener">VALOR at ITSC 2024</a> and
+        <a href="/vl-iiv-2026">VL-IIV at IEEE IV 2026</a>.
+      </div>
+      <div class="history-card">
+        <h3>DriveX</h3>
+        Related workshops on foundation models for autonomous driving co-organized by members of this team, at CVPR, ICCV, ITSC, and ECCV 2025&ndash;2026.
+        <a href="https://drivex-workshop.github.io/" target="_blank" rel="noopener">drivex-workshop.github.io</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="workshop-section" id="contact">
+    <h2>Contact</h2>
+    <div class="contact-box">
+      For inquiries, please contact Prof. Ross Greer at <a href="mailto:rossgreer@ucmerced.edu">rossgreer@ucmerced.edu</a>.
+    </div>
+  </section>
+
+</div>
