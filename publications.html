@@ -3,6 +3,24 @@ layout: default
 title: Publications
 ---
 
+{% comment %}
+  Papers live in _data/research_map.json, which also drives the Research Map.
+  To add a paper, add one entry there; this page and the map both pick it up.
+{% endcomment %}
+
+<style>
+  .map-banner {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    margin-bottom: 40px; padding: 18px 22px; border-radius: 10px; color: #e6eefa; text-decoration: none;
+    background: radial-gradient(ellipse at 20% 0%, #12305a 0%, #081833 60%, #050d1c 100%);
+    box-shadow: 0 6px 18px rgba(0, 51, 102, 0.18); transition: transform var(--transition), box-shadow var(--transition);
+  }
+  .map-banner:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0, 51, 102, 0.28); }
+  .map-banner strong { display: block; color: #fff; font-size: 1.1rem; margin-bottom: 2px; }
+  .map-banner span { color: #8fa3bf; font-size: 0.92rem; }
+  .map-banner .go { color: var(--secondary-color); font-weight: 600; white-space: nowrap; }
+</style>
+
 <div class="page-header">
   <div class="container">
     <h1>Publications</h1>
@@ -11,476 +29,30 @@ title: Publications
 </div>
 
 <div class="container">
+  <a class="map-banner" href="{{ '/research-map' | relative_url }}">
+    <div>
+      <strong>Explore our research as a map</strong>
+      <span>See how every paper connects across the lab's themes, and watch the work grow year by year.</span>
+    </div>
+    <span class="go">Open the Research Map &rarr;</span>
+  </a>
+
   <p style="margin-bottom: 40px;">
     For a complete list, see <a href="https://scholar.google.com/citations?user=ZAX3UCwAAAAJ">Google Scholar</a>.
   </p>
 
+  {% assign years = site.data.research_map.papers | group_by: "year" | sort: "name" | reverse %}
+  {% for year in years %}
   <div class="pub-year">
-    <h2>2026</h2>
-
+    <h2>{{ year.name }}</h2>
+    {% for p in year.items %}
     <div class="publication">
-      <h3>Vision-Language Work Zone Intelligence for Safety-Critical Speed Regulation of Mixed-Autonomy Vehicles in Dynamic Environments</h3>
-      <p class="authors">A. Martinez-Sanchez, K. Ng, W. Maia, L. Fleig, M. Keskar, E. Maquiling, Y. Tandon, P. Roy, M. Trivedi, R. Greer</p>
-      <p class="venue">IEEE International Conference on Intelligent Transportation Systems (ITSC)</p>
+      <h3>{% if p.url %}<a href="{{ p.url }}">{{ p.title | escape }}</a>{% else %}{{ p.title | escape }}{% endif %}</h3>
+      <p class="authors">{{ p.authors | escape }}</p>
+      <p class="venue">{{ p.venue | escape }}</p>
+      {% if p.award %}<span class="award">{{ p.award | escape }}</span>{% endif %}
     </div>
-
-    <div class="publication">
-      <h3>Vision and Language: Novel Representations and Artificial Intelligence for Driving Scene Safety Assessment and Autonomous Vehicle Planning</h3>
-      <p class="authors">R. Greer, M. Keskar, A. Martinez-Sanchez, P. Roy, S. Shriram, M. Trivedi</p>
-      <p class="venue">International Technical Conference on the Enhanced Safety of Vehicles (ESV)</p>
-    </div>
-
-    <div class="publication">
-      <h3>Looking and Listening Inside and Outside: Multimodal Artificial Intelligence Systems for Driver Safety Assessment and Intelligent Vehicle Decision-Making</h3>
-      <p class="authors">R. Greer, L. Fleig, M. Keskar, E. Maquiling, G. Tapia Lopez, A. Martinez-Sanchez, P. Roy, J. Rattigan, M. Sur, A. Vidrio, T. Marcotte, M. Trivedi</p>
-      <p class="venue">International Technical Conference on the Enhanced Safety of Vehicles (ESV)</p>
-    </div>
-
-    <div class="publication">
-      <h3>Natural Language Instructions for Scene-Responsive Human-in-the-Loop Motion Planning in Autonomous Driving using Vision-Language-Action Models</h3>
-      <p class="authors">A. Martinez-Sanchez, P. Roy, R. Greer</p>
-      <p class="venue">IEEE Intelligent Vehicles Symposium (IV)</p>
-    </div>
-
-    <div class="publication">
-      <h3>Countering Fabricated Legal Documents: Aligning Verification Attention to Salient Objects through Zero-Shot Detection of Confounding or Obscuring Symbols</h3>
-      <p class="authors">V. Inukollu, P. Montoya, R. Greer, A. Ukani, K. Izhikevich, E. Fernandes, S. Savage, A. C. Snoeren</p>
-      <p class="venue">CVPR Workshop on Misinformation Detection</p>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://direct.mit.edu/leon/article-abstract/doi/10.1162/leon_a_02742/128801/ImproVision-Visual-Communication-and-Human">ImproVision: Visual Communication and Human-Computer Interactions for Musical Creativity</a></h3>
-      <p class="authors">R. Greer, L. Fleig, S. Dubnov</p>
-      <p class="venue">Leonardo (MIT Press)</p>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://arxiv.org/abs/2611.20631">Instructions Before Actions: Prospective and Retrospective Language Supervision for Driving Vision-Language-Action Data</a></h3>
-      <p class="authors">A. Martinez-Sanchez, R. Greer</p>
-      <p class="venue">arXiv preprint</p>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://arxiv.org/abs/2611.21945">Benchmarking Deep Learning Models for Wheelchair Configuration Classification in Accessible Automated Vehicle Applications</a></h3>
-      <p class="authors">S. Ahmed, S. Saleem, D. Dhami, W. Maia, A. Martinez-Sanchez, P. Roy, J. F. Srabonee, A. S. Arif, R. Greer</p>
-      <p class="venue">arXiv preprint</p>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://arxiv.org/abs/2611.19839">Passable for Whom? Few-Shot Learning for Personal Calibration of Sidewalk Accessibility Perception for Human-Centered Autonomous Driving</a></h3>
-      <p class="authors">W. Maia, A. Martinez-Sanchez, M. Keskar, R. Greer</p>
-      <p class="venue">arXiv preprint</p>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://arxiv.org/abs/2609.38028">doPlan: A Variable-Horizon Dataset for Multi-Stage Language-Conditioned Planning in Autonomous Driving</a></h3>
-      <p class="authors">P. Roy, Y. Tandon, M. Blennemann, G. Tapia Lopez, A. Martinez-Sanchez, M. Trivedi, R. Greer</p>
-      <p class="venue">arXiv preprint</p>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://arxiv.org/abs/2607.16938">What Do They See? Interpreting Complex Road Scenarios Through the Eyes of Vision-Language-Action Models for Safe and Trustworthy Autonomous Vehicle Learning</a></h3>
-      <p class="authors">K. Panda, W. Maia, V. Agarwal, R. Greer</p>
-      <p class="venue">arXiv preprint</p>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://arxiv.org/abs/2606.29115">When Stopping Fails: Rethinking Minimal Risk Conditions through Human-Interactive Autonomous Driving for Safe Transportation Systems</a></h3>
-      <p class="authors">Y. Tandon, G. Tapia Lopez, M. Blennemann, M. Trivedi, R. Greer</p>
-      <p class="venue">IEEE International Conference on Intelligent Transportation Systems (ITSC)</p>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://arxiv.org/abs/2601.12010">SMc2f: Robust Scenario Mining for Robotic Autonomy from Coarse to Fine</a></h3>
-      <p class="authors">Y. Chen, R. Greer</p>
-      <p class="venue">arXiv preprint</p>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://www.usenix.org/conference/usenixsecurity26/presentation/ukani">WarrInt: Integrity Validation for Criminal Legal Process</a></h3>
-      <p class="authors">A. Ukani, R. Greer, K. Izhikevich, E. Fernandes, A. C. Snoeren, S. Savage</p>
-      <p class="venue">USENIX Security Symposium</p>
-    </div>
-
+    {% endfor %}
   </div>
-
-  <div class="pub-year">
-    <h2>2025</h2>
-
-    <div class="publication">
-      <h3><a href="https://openaccess.thecvf.com/content/CVPR2025W/DriveX/html/Bossen_Can_Vision-Language_Models_Understand_and_Interpret_Dynamic_Gestures_from_Pedestrians_CVPRW_2025_paper.html">Can Vision-Language Models Understand and Interpret Dynamic Gestures from Pedestrians? Pilot Datasets and Exploration Towards Instructive Nonverbal Commands for Cooperative Autonomous Vehicles</a></h3>
-      <p class="authors">T. E. W. Bossen, A. Møgelmose, R. Greer</p>
-      <p class="venue">CVPR Workshop on Foundation Models for V2X-Based Cooperative Autonomous Driving (DriveX)</p>
-      <span class="award">Best Application Paper Award</span>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://openaccess.thecvf.com/content/WACV2025W/LLVM-AD/html/Keskar_Evaluating_Multimodal_Vision-Language_Model_Prompting_Strategies_for_Visual_Question_Answering_WACVW_2025_paper.html">Evaluating Multimodal Vision-Language Model Prompting Strategies for Visual Question Answering in Road Scene Understanding</a></h3>
-      <p class="authors">A. Keskar, S. Perisetla, R. Greer</p>
-      <p class="venue">IEEE/CVF Winter Conference on Applications of Computer Vision (WACV), LLVM-AD Workshop</p>
-      <span class="award">Bosch Best Paper Award</span>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://openaccess.thecvf.com/content/CVPR2025W/AVA/html/Chao_Automated_Context-Aware_Navigation_Support_for_Individuals_with_Visual_Impairment_Using_CVPRW_2025_paper.html">Automated Context-Aware Navigation Support for Individuals with Visual Impairment Using Multimodal Language Models in Urban Environments</a></h3>
-      <p class="authors">A. Chao, E. Maquiling, E. Chao, R. Sanjeev, T. Bossen, R. Greer</p>
-      <p class="venue">CVPR Workshop on Accessibility, Vision, and Autonomtic (AVA)</p>
-      <span class="award">1st Place, Navigation Instruction Generation Challenge</span>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://openaccess.thecvf.com/content/WACV2025/html/Greer_Language-Driven_Active_Learning_for_Diverse_Open-Set_3D_Object_Detection_WACV_2025_paper.html">Language-Driven Active Learning for Diverse Open-Set 3D Object Detection</a></h3>
-      <p class="authors">R. Greer, B. Antoniussen, A. Møgelmose, M. Trivedi</p>
-      <p class="venue">IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)</p>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://arxiv.org/abs/2504.13399">Towards a Multi-Agent Vision-Language System for Zero-Shot Novel Hazardous Object Detection for Autonomous Driving Safety</a></h3>
-      <p class="authors">S. Shriram, S. Perisetla, A. Keskar, H. Krishnaswamy, T. E. W. Bossen, R. Greer</p>
-      <p class="venue">arXiv preprint</p>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://ieeexplore.ieee.org/document/10856589">Lights as Points: Learning to Look at Vehicle Substructures with Anchor-Free Object Detection</a></h3>
-      <p class="authors">M. Keskar, R. Greer, A. Gopalkrishnan, N. Deo, M. Trivedi</p>
-      <p class="venue">IEEE Robotics and Automation Letters (RA-L)</p>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://openaccess.thecvf.com/content/ICCV2025W/ROAD/html/Ornelas_Improving_Event-Phase_Captions_in_Multi-View_Urban_Traffic_Videos_via_Prompt-Aware_ICCVW_2025_paper.html">Improving Event-Phase Captions in Multi-View Urban Traffic Videos via Prompt-Aware LoRA Tuning of Vision Language Models</a></h3>
-      <p class="authors">R. Ornelas, A. Chao, S. Gupta, E. Chao, R. Greer</p>
-      <p class="venue">ICCV Workshop on ROAD Challenge</p>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://arxiv.org/abs/2505.03174">Automated Data Curation Using GPS & NLP to Generate Instruction-Action Pairs for Autonomous Vehicle Vision-Language Navigation Datasets</a></h3>
-      <p class="authors">G. Roque, E. Maquiling, J. G. T. Lopez, R. Greer</p>
-      <p class="venue">arXiv preprint</p>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://arxiv.org/abs/2511.22181">MTR-VP: Towards End-to-End Trajectory Planning through Context-Driven Image Encoding and Multiple Trajectory Prediction</a></h3>
-      <p class="authors">M. Keskar, M. Trivedi, R. Greer</p>
-      <p class="venue">arXiv preprint</p>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://arxiv.org/abs/2509.07463">DepthVision: Robust Vision-Language Understanding through GAN-Based LiDAR-to-RGB Synthesis</a></h3>
-      <p class="authors">S. Kirchner, N. Purschke, R. Greer, A. C. Knoll</p>
-      <p class="venue">arXiv preprint</p>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://transactions.ismir.net/articles/10.5334/tismir.223">ImproVision Equilibrium: Toward Multimodal Musical Human-Machine Interaction</a></h3>
-      <p class="authors">R. Greer, L. Fleig, S. Dubnov</p>
-      <p class="venue">Transactions of the International Society for Music Information Retrieval (TISMIR)</p>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://openaccess.thecvf.com/content/ICCV2025/html/Zimmer_Towards_Vision_Zero_The_TUM_Traffic_Accid3nD_Dataset_ICCV_2025_paper.html">Towards Vision Zero: The TUM Traffic Accid3nD Dataset</a></h3>
-      <p class="authors">W. Zimmer, R. Greer, X. Zhou, R. Song, H. Cao, D. Lehmberg, M. Pavel, et al.</p>
-      <p class="venue">IEEE/CVF International Conference on Computer Vision (ICCV)</p>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://ieeexplore.ieee.org/document/10810017">A New Perspective On AI Safety Through Control Theory Methodologies</a></h3>
-      <p class="authors">L. Ullrich, W. Zimmer, R. Greer, K. Graichen, A. C. Knoll, M. Trivedi</p>
-      <p class="venue">IEEE Open Journal of Intelligent Transportation Systems</p>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://arxiv.org/abs/2510.21757">Agro-Consensus: Semantic Self-Consistency in Vision-Language Models for Crop Disease Management in Developing Countries</a></h3>
-      <p class="authors">M. Gupta, P. Desai, R. Greer</p>
-      <p class="venue">arXiv preprint</p>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://arxiv.org/abs/2505.09139">Beyond General Prompts: Automated Prompt Refinement using Contrastive Class Alignment Scores for Disambiguating Objects in Vision-Language Models</a></h3>
-      <p class="authors">L. Choi, R. Greer</p>
-      <p class="venue">arXiv preprint</p>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://arxiv.org/abs/2505.08854">Generative AI for Autonomous Driving: Frontiers and Opportunities</a></h3>
-      <p class="authors">Y. Wang, S. Xing, C. Can, R. Li, H. Hua, K. Tian, ..., R. Greer, et al.</p>
-      <p class="venue">arXiv preprint</p>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://arxiv.org/abs/2412.05893">doScenes: An Autonomous Driving Dataset with Natural Language Instruction for Human Interaction and Vision-Language Navigation</a></h3>
-      <p class="authors">P. Roy, S. Perisetla, S. Shriram, H. Krishnaswamy, A. Keskar, R. Greer</p>
-      <p class="venue">IEEE International Conference on Intelligent Transportation Systems (ITSC)</p>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://doi.org/10.1109/ITSC60802.2025.11423477">PointCompress3D: A Point Cloud Compression Framework for Roadside LiDARs in Intelligent Transportation Systems</a></h3>
-      <p class="authors">W. Zimmer, R. Pranamulia, X. Zhou, J. Zhang, C. Wei, R. Greer, J. S. B. Perez, M. Liu, H. Caesar, M. Trivedi, A. Knoll</p>
-      <p class="venue">IEEE International Conference on Intelligent Transportation Systems (ITSC)</p>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://doi.org/10.1109/ITSC60802.2025.11423425">Perception Without Vision for Trajectory Prediction: Ego Vehicle Dynamics as Scene Representation for Efficient Active Learning in Autonomous Driving</a></h3>
-      <p class="authors">R. Greer, M. Trivedi</p>
-      <p class="venue">IEEE International Conference on Intelligent Transportation Systems (ITSC)</p>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://doi.org/10.1109/ICCVW69036.2025.00191">Robust Scenario Mining Assisted by Multimodal Semantics</a></h3>
-      <p class="authors">Y. Chen, R. Greer</p>
-      <p class="venue">IEEE/CVF International Conference on Computer Vision Workshops (ICCVW)</p>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://doi.org/10.1109/SMC58881.2025.11343131">A Vision-Based Medication Monitoring and Advisory System to Detect Adherence from Video Streams</a></h3>
-      <p class="authors">A. Wang, R. Greer</p>
-      <p class="venue">IEEE International Conference on Systems, Man, and Cybernetics (SMC)</p>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://doi.org/10.1109/ICIPW68931.2025.11386079">Self-Consistency in Vision-Language Models for Precision Agriculture: Multi-Response Consensus for Crop Disease Management</a></h3>
-      <p class="authors">M. Gupta, A. Mangla, P. Desai, R. Greer</p>
-      <p class="venue">IEEE International Conference on Image Processing Workshops (ICIPW)</p>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://doi.org/10.1109/MIPR67560.2025.00009">Finding the Reflection Point: Unpadding Images to Remove Data Augmentation Artifacts in Large Open Source Image Datasets for Machine Learning</a></h3>
-      <p class="authors">L. Choi, R. Greer</p>
-      <p class="venue">IEEE International Conference on Multimedia Information Processing and Retrieval (MIPR)</p>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://doi.org/10.1109/VTC2025-Spring65109.2025.11174719">A Software-Based Approach for Detecting Tire Blowouts Through Inertial Measurement Anomalies in Autonomous Vehicles with Machine Learning</a></h3>
-      <p class="authors">V. Seth, R. Petkar, S. Ayyagari, S. Cai, A. Goyal, S. Kirchner, R. Greer</p>
-      <p class="venue">IEEE Vehicular Technology Conference (VTC2025-Spring)</p>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://arxiv.org/abs/2505.18925">Words as Geometric Features: Estimating Homography using Optical Character Recognition as Compressed Image Representation</a></h3>
-      <p class="authors">R. Greer, A. Ukani, K. Izhikevich, E. Fernandes, S. Savage, A. C. Snoeren</p>
-      <p class="venue">arXiv preprint</p>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://arxiv.org/abs/2506.11124">Technical Report for Argoverse2 Scenario Mining Challenges on Iterative Error Correction and Spatially-Aware Prompting</a></h3>
-      <p class="authors">Y. Chen, R. Greer</p>
-      <p class="venue">arXiv preprint</p>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://arxiv.org/abs/2505.22969">Evaluating Driver Perceptions of Integrated Safety Monitoring Systems for Alcohol Impairment and Distraction</a></h3>
-      <p class="authors">R. Patibandla, R. Greer</p>
-      <p class="venue">arXiv preprint</p>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://arxiv.org/abs/2508.14567">Safety-Critical Learning for Long-Tail Events: The TUM Traffic Accident Dataset</a></h3>
-      <p class="authors">W. Zimmer, R. Greer, X. Zhou, R. Song, M. Pavel, D. Lehmberg, A. Ghita, A. Gopalkrishnan, M. Trivedi, A. Knoll</p>
-      <p class="venue">IEEE ICRA 40th Anniversary Conference (ICRA@40)</p>
-    </div>
-
-  </div>
-
-  <div class="pub-year">
-    <h2>2024</h2>
-
-    <div class="publication">
-      <h3><a href="https://arxiv.org/abs/2403.19838">Multi-Frame, Lightweight & Efficient Vision-Language Models for Question Answering in Autonomous Driving</a></h3>
-      <p class="authors">A. Gopalkrishnan, R. Greer, M. Trivedi</p>
-      <p class="venue">arXiv preprint</p>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://ieeexplore.ieee.org/document/10588644">Pedestrian Safety by Intent Prediction: A Lightweight LSTM-Attention Architecture and Experimental Evaluations with Real-World Datasets</a></h3>
-      <p class="authors">A. Alofi, R. Greer, A. Gopalkrishnan, M. Trivedi</p>
-      <p class="venue">IEEE Intelligent Vehicles Symposium (IV)</p>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://www.sciencedirect.com/science/article/pii/S0167865524000114">Patterns of Vehicle Lights: Addressing Complexities of Camera-Based Vehicle Light Datasets and Metrics</a></h3>
-      <p class="authors">R. Greer, A. Gopalkrishnan, M. Keskar, M. Trivedi</p>
-      <p class="venue">Pattern Recognition Letters</p>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://ieeexplore.ieee.org/document/10588579">ActiveAnno3D: An Active Learning Framework for Multi-Modal 3D Object Detection</a></h3>
-      <p class="authors">A. Ghita, B. Antoniussen, W. Zimmer, R. Greer, C. Creß, A. Møgelmose, A. Knoll</p>
-      <p class="venue">IEEE Intelligent Vehicles Symposium (IV)</p>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://arxiv.org/abs/2401.16634">The Why, When, and How to Use Active Learning in Large-Data-Driven 3D Object Detection for Safe Autonomous Driving</a></h3>
-      <p class="authors">R. Greer, B. Antoniussen, M. V. Andersen, A. Møgelmose, M. Trivedi</p>
-      <p class="venue">arXiv preprint</p>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://arxiv.org/abs/2402.07320">Towards Explainable, Safe Autonomous Driving with Language Embeddings for Novelty Identification and Active Learning</a></h3>
-      <p class="authors">R. Greer, M. Trivedi</p>
-      <p class="venue">arXiv preprint</p>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://link.springer.com/chapter/10.1007/978-3-031-73411-3_13">Transfer Learning from Simulated to Real Scenes for Monocular 3D Object Detection</a></h3>
-      <p class="authors">S. Mohamed, W. Zimmer, R. Greer, A. A. Ghita, M. Castillón-Santana, A. Knoll</p>
-      <p class="venue">European Conference on Computer Vision (ECCV)</p>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://link.springer.com/chapter/10.1007/978-3-031-55722-4_16">Creativity and Visual Communication from Machine to Musician: Sharing a Score through a Robotic Camera</a></h3>
-      <p class="authors">R. Greer, L. Fleig, S. Dubnov</p>
-      <p class="venue">International Conference on ArtsIT, Interactivity and Game Creation</p>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://ieeexplore.ieee.org/document/10757647">Evaluating Vision-Language Models for Zero-Shot Detection, Classification, and Association of Motorcycles, Passengers, and Helmets</a></h3>
-      <p class="authors">L. Choi, R. Greer</p>
-      <p class="venue">IEEE Vehicular Technology Conference (VTC-Fall)</p>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://ieeexplore.ieee.org/document/10588481">Learning to Find Missing Video Frames with Synthetic Data Augmentation: A General Framework and Application in Generating Thermal Images Using RGB Cameras</a></h3>
-      <p class="authors">M. V. Andersen, R. Greer, A. Møgelmose, M. Trivedi</p>
-      <p class="venue">IEEE Intelligent Vehicles Symposium (IV)</p>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://escholarship.org/uc/item/9kp868jx">Towards Safe, Human-Centered Autonomous Driving: Real-World Artificial Intelligence for Enhanced Situation Awareness and Transition Control</a></h3>
-      <p class="authors">R. Greer</p>
-      <p class="venue">University of California, San Diego (PhD Dissertation)</p>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://arxiv.org/abs/2404.14906">Driver Activity Classification Using Generalizable Representations from Vision-Language Models</a></h3>
-      <p class="authors">R. Greer, M. V. Andersen, A. Møgelmose, M. Trivedi</p>
-      <p class="venue">arXiv preprint</p>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://doi.org/10.1109/URTC65039.2024.10937649">CleanSpeak: Energy-Efficient Pipeline for Detoxifying Online Comments</a></h3>
-      <p class="authors">M. Gupta, R. Greer</p>
-      <p class="venue">IEEE MIT Undergraduate Research Technology Conference (URTC)</p>
-    </div>
-
-  </div>
-
-  <div class="pub-year">
-    <h2>2023</h2>
-
-    <div class="publication">
-      <h3><a href="https://ieeexplore.ieee.org/document/10186702">Robust Traffic Light Detection Using Salience-Sensitive Loss: Computational Framework and Evaluations</a></h3>
-      <p class="authors">R. Greer, A. Gopalkrishnan, J. Landgren, L. Rakla, A. Gopalan, M. Trivedi</p>
-      <p class="venue">IEEE Intelligent Vehicles Symposium (IV)</p>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://arxiv.org/abs/2307.14571">Robust Detection, Association, and Localization of Vehicle Lights: A Context-Based Cascaded CNN Approach and Evaluations</a></h3>
-      <p class="authors">A. Gopalkrishnan, R. Greer, M. Keskar, M. Trivedi</p>
-      <p class="venue">arXiv preprint</p>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://www-esv.nhtsa.dot.gov/Proceedings/27/27ESV-000139.pdf">Salient Sign Detection in Safe Autonomous Driving: AI Which Reasons Over Full Visual Context</a></h3>
-      <p class="authors">R. Greer, A. Gopalkrishnan, N. Deo, A. Rangesh, M. Trivedi</p>
-      <p class="venue">International Technical Conference on the Enhanced Safety of Vehicles (ESV)</p>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://www-esv.nhtsa.dot.gov/Proceedings/27/27ESV-000138.pdf">Safe Control Transitions: Machine Vision Based Observable Readiness Index and Data-Driven Takeover Time Prediction</a></h3>
-      <p class="authors">R. Greer, N. Deo, A. Rangesh, P. Gunaratne, M. Trivedi</p>
-      <p class="venue">International Technical Conference on the Enhanced Safety of Vehicles (ESV)</p>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://ieeexplore.ieee.org/document/10186777">Pedestrian Behavior Maps for Safety Advisories: CHAMP Framework and Real-World Data Analysis</a></h3>
-      <p class="authors">R. Greer, S. Desai, L. Rakla, A. Gopalkrishnan, A. Alofi, M. Trivedi</p>
-      <p class="venue">IEEE Intelligent Vehicles Symposium (IV)</p>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://arxiv.org/abs/2301.12592">Ensemble Learning for Fusion of Multiview Vision with Occlusion and Missing Information</a></h3>
-      <p class="authors">R. Greer, M. Trivedi</p>
-      <p class="venue">arXiv preprint</p>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://ieeexplore.ieee.org/document/10465417">Spectrogram-Based Deep Learning for Flute Audition Assessment and Intelligent Feedback</a></h3>
-      <p class="authors">M. Agarwal, R. Greer</p>
-      <p class="venue">IEEE International Symposium on Multimedia (ISM)</p>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://www.routledge.com/Deep-and-Shallow-Machine-Learning-in-Music-and-Audio/Dubnov-Greer/p/book/9781032394886">Deep and Shallow: Machine Learning in Music and Audio</a></h3>
-      <p class="authors">S. Dubnov, R. Greer</p>
-      <p class="venue">Chapman and Hall/CRC (Textbook)</p>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://doi.org/10.1109/ISM59092.2023.00044">Bridging Subjectivity and Objectivity in Evaluation of Machine-Generated Jazz Music: A Multimetric Approach</a></h3>
-      <p class="authors">C. Hsu, R. Greer</p>
-      <p class="venue">IEEE International Symposium on Multimedia (ISM)</p>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://doi.org/10.1109/UEMCON59035.2023.10316147">Quantifying Repetition in Symbolic Music using Lempel-Ziv Compression</a></h3>
-      <p class="authors">A. Chen, R. Greer</p>
-      <p class="venue">IEEE Annual Ubiquitous Computing, Electronics &amp; Mobile Communication Conference (UEMCON)</p>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://arxiv.org/abs/2309.08027">Comparative Assessment of Markov Models and Recurrent Neural Networks for Jazz Music Generation</a></h3>
-      <p class="authors">C. Hsu, R. Greer</p>
-      <p class="venue">arXiv preprint</p>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://doi.org/10.1109/URTC60662.2023.10534954">Classifying Pothole Severity with Convolutional Neural Networks</a></h3>
-      <p class="authors">S. Bhatia, R. Greer</p>
-      <p class="venue">IEEE MIT Undergraduate Research Technology Conference (URTC)</p>
-    </div>
-
-  </div>
-
-  <div class="pub-year">
-    <h2>2022</h2>
-
-    <div class="publication">
-      <h3><a href="https://openaccess.thecvf.com/content/WACV2022/html/Greer_On_Salience-Sensitive_Sign_Classification_in_Autonomous_Vehicle_Path_Planning_Experimental_WACV_2022_paper.html">On Salience-Sensitive Sign Classification in Autonomous Vehicle Path Planning: Experimental Explorations with a Novel Dataset</a></h3>
-      <p class="authors">R. Greer, J. Isa, N. Deo, A. Rangesh, M. Trivedi</p>
-      <p class="venue">IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)</p>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://ml4ad.github.io/files/papers2022/From%20Pedestrian%20Detection%20to%20Crosswalk%20Estimation:%20An%20EM%20Algorithm%20and%20Analysis%20on%20Diverse%20Datasets.pdf">From Pedestrian Detection to Crosswalk Estimation: An EM Algorithm, Analysis, and Evaluations on Diverse Datasets</a></h3>
-      <p class="authors">R. Greer, M. Trivedi</p>
-      <p class="venue">ICML Workshop on Safe Learning for Autonomous Driving</p>
-    </div>
-  </div>
-
-  <div class="pub-year">
-    <h2>2021</h2>
-
-    <div class="publication">
-      <h3><a href="https://ieeexplore.ieee.org/document/9362168">Trajectory Prediction in Autonomous Driving with a Lane Heading Auxiliary Loss</a></h3>
-      <p class="authors">R. Greer, N. Deo, M. Trivedi</p>
-      <p class="venue">IEEE Robotics and Automation Letters (RA-L)</p>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://ieeexplore.ieee.org/document/9564927">Autonomous Vehicles that Alert Humans to Take-Over Controls: Modeling with Real-World Data</a></h3>
-      <p class="authors">A. Rangesh, N. Deo, R. Greer, P. Gunaratne, M. Trivedi</p>
-      <p class="venue">IEEE International Intelligent Transportation Systems Conference (ITSC)</p>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://arxiv.org/abs/2107.12932">Predicting Take-Over Time for Autonomous Driving with Real-World Data: Robust Data Augmentation, Models, and Evaluation</a></h3>
-      <p class="authors">A. Rangesh, N. Deo, R. Greer, P. Gunaratne, M. Trivedi</p>
-      <p class="venue">arXiv preprint</p>
-    </div>
-
-    <div class="publication">
-      <h3><a href="https://www.scitepress.org/Papers/2021/104011/104011.pdf">Restoring Eye Contact to the Virtual Classroom with Machine Learning</a></h3>
-      <p class="authors">R. Greer, S. Dubnov</p>
-      <p class="venue">International Conference on Computer Supported Education (CSEDU)</p>
-    </div>
-  </div>
+  {% endfor %}
 </div>

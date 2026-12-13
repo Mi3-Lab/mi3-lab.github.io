@@ -192,9 +192,8 @@ title: Research Map
   let view;
   const sim = d3.forceSimulation().alphaDecay(0.022).velocityDecay(0.35).on('tick', tick);
 
-  fetch('{{ "/assets/data/research-map.json" | relative_url }}')
-    .then(r => r.json())
-    .then(init);
+  // Same data as the publications page: _data/research_map.json.
+  const DATA = {{ site.data.research_map | jsonify }};
 
   function init(data) {
     themes = data.themes;
@@ -451,7 +450,9 @@ title: Research Map
         .attr('font-size', a.kind === 'focus' && !view.compact ? 13 : 11)
         .attr('font-weight', a.kind === 'focus' ? 600 : 500);
       const lines = wrap(a.label, a.kind === 'focus' ? 18 : 16);
-      lines.push(a.kind === 'focus' ? `${a.count} papers` : `+${a.count} shared`);
+      // Outer circles keep a small "+N shared" note; category headings stay clean.
+      const note = a.kind === 'portal';
+      if (note) lines.push(`+${a.count} shared`);
       const lh = a.kind === 'focus' ? 15 : 13;
       const side = a.kind === 'focus' ? 'above' : a.labelSide;
       const x = side === 'right' ? a.r + 6 : side === 'left' ? -a.r - 6 : 0;
@@ -459,8 +460,8 @@ title: Research Map
         : side === 'below' ? a.r + 14 : 4 - ((lines.length - 1) * lh) / 2;
       text.attr('text-anchor', side === 'right' ? 'start' : side === 'left' ? 'end' : 'middle');
       lines.forEach((ln, i) => text.append('tspan').attr('x', x).attr('y', y0 + i * lh)
-        .attr('font-weight', i === lines.length - 1 ? 400 : null)
-        .attr('fill', i === lines.length - 1 ? '#8fa3bf' : null).text(ln));
+        .attr('font-weight', note && i === lines.length - 1 ? 400 : null)
+        .attr('fill', note && i === lines.length - 1 ? '#8fa3bf' : null).text(ln));
     });
   }
 
@@ -663,5 +664,7 @@ title: Research Map
   function esc(s) {
     return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   }
+
+  init(DATA);
 })();
 </script>

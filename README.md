@@ -42,9 +42,27 @@ Push to the `main` branch and GitHub Pages will automatically build and deploy t
 
 - Edit `_config.yml` to update site metadata and navigation
 - Add team photos to `assets/images/` and update `people.html`
-- Add publications to `publications.html`
+- Add publications to `_data/research_map.json` (see below)
 - Add news items to `news.html`
 - Add gallery photos to `assets/images/gallery/`
+
+## Adding a Publication
+
+Papers live in one place, `_data/research_map.json`. The Publications page and the Research Map are both built from it. Add an entry to the `papers` list:
+
+```json
+{
+ "title": "Paper Title",
+ "year": 2026,
+ "venue": "IEEE Intelligent Vehicles Symposium (IV)",
+ "authors": "A. Author, R. Greer",
+ "url": "https://arxiv.org/abs/XXXX.XXXXX",
+ "award": "Best Paper Award",
+ "topics": ["vla", "langbench"]
+}
+```
+
+`url` and `award` are optional. `topics` lists the most specific categories the paper belongs to, using the `id` values in the `themes` tree at the top of the file. A paper can have several. The Publications page groups papers by year automatically; within a year, papers appear in the order they are listed in the file.
 
 ## Contact
 
