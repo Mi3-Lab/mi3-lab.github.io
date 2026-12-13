@@ -1,0 +1,657 @@
+---
+layout: default
+title: Research Map
+---
+
+<style>
+  .rmap-band {
+    --ink: #e6eefa;
+    --muted: #8fa3bf;
+    --line: rgba(255, 255, 255, 0.1);
+    --glass: rgba(255, 255, 255, 0.04);
+    --night: #050d1c;
+    background: radial-gradient(ellipse at 30% 0%, #12305a 0%, #081833 45%, var(--night) 100%);
+    color: var(--ink);
+    padding: 48px 0 64px;
+  }
+  .rmap-intro h1 { font-size: 2.5rem; color: #fff; margin: 0 0 8px; letter-spacing: -0.01em; }
+  .rmap-intro p { color: var(--muted); margin: 0; max-width: 720px; }
+
+  .rmap-awards {
+    display: inline-flex; align-items: center; gap: 8px; margin: 20px 0 24px;
+    padding: 6px 14px; border-radius: 999px; font-size: 0.85rem; color: #f4b41a;
+    border: 1px solid rgba(244, 180, 26, 0.45); background: rgba(244, 180, 26, 0.08);
+  }
+
+  .rmap { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 20px; }
+  .rmap-stage {
+    position: relative; min-height: 660px; overflow: hidden;
+    border: 1px solid var(--line); border-radius: 14px;
+    background: radial-gradient(circle at 50% 48%, #0f2a52 0%, #081a36 55%, #040b18 100%);
+  }
+  .rmap-stage svg { display: block; width: 100%; height: 100%; position: absolute; inset: 0; }
+  .rmap-crumbs {
+    position: absolute; top: 14px; left: 16px; right: 16px; z-index: 2;
+    font-size: 0.9rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+  }
+  .rmap-crumbs button { background: none; border: none; padding: 0; font: inherit; color: #7cc0ff; cursor: pointer; }
+  .rmap-crumbs button:hover { text-decoration: underline; }
+  .rmap-crumbs .current { color: #fff; font-weight: 600; }
+  .rmap-hint { position: absolute; bottom: 56px; left: 16px; right: 16px; z-index: 2; font-size: 0.78rem; color: var(--muted); pointer-events: none; margin: 0; }
+
+  .rmap-time {
+    position: absolute; left: 16px; right: 16px; bottom: 14px; z-index: 2;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .rmap-time button {
+    flex: none; width: 34px; height: 34px; border-radius: 50%; cursor: pointer;
+    border: 1px solid var(--line); background: rgba(255, 255, 255, 0.08); color: #fff; font-size: 0.8rem;
+  }
+  .rmap-time button:hover { background: rgba(255, 255, 255, 0.16); }
+  .rmap-time .yr { flex: none; font-size: 0.85rem; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  .rmap-tip {
+    position: absolute; z-index: 3; pointer-events: none; max-width: 320px;
+    background: rgba(5, 13, 28, 0.92); color: #fff; font-size: 0.82rem; line-height: 1.35;
+    padding: 8px 10px; border-radius: 6px; border: 1px solid var(--line);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4); opacity: 0; transition: opacity 0.12s ease;
+  }
+  .rmap-tip .yr { color: var(--muted); }
+  .rmap-tip .aw { display: block; color: #f4b41a; margin-top: 3px; }
+
+  .star { fill: #fff; animation: twinkle var(--d) ease-in-out infinite alternate; }
+  @keyframes twinkle { from { opacity: var(--o); } to { opacity: 0.05; } }
+  .orbit { fill: none; stroke: rgba(160, 200, 255, 0.12); stroke-dasharray: 2 6; }
+  .anchor { cursor: pointer; }
+  .anchor circle.body { transition: fill-opacity 0.2s ease, stroke-width 0.2s ease; }
+  .anchor:hover circle.body, .anchor:focus-visible circle.body { stroke-width: 2.5; }
+  .anchor:focus { outline: none; }
+  .anchor text {
+    font-family: inherit; pointer-events: none;
+    paint-order: stroke; stroke: rgba(4, 11, 24, 0.85); stroke-width: 4px; stroke-linejoin: round;
+  }
+  .paper { cursor: pointer; transition: opacity 0.25s ease; }
+  .paper.dim { opacity: 0.12; }
+  .award-ring { fill: none; stroke: #f4b41a; stroke-width: 1.5; animation: pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { stroke-opacity: 0.9; } 50% { stroke-opacity: 0.25; } }
+  .link { fill: none; stroke-width: 1.5; stroke-opacity: 0.8; pointer-events: none; }
+  @media (prefers-reduced-motion: reduce) { .star, .award-ring { animation: none; } }
+
+  .rmap-panel {
+    border: 1px solid var(--line); border-radius: 14px; background: var(--glass);
+    display: flex; flex-direction: column; max-height: 660px; min-height: 660px;
+  }
+  .rmap-panel-head { padding: 18px 18px 14px; border-bottom: 1px solid var(--line); }
+  .rmap-panel-head .kicker { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--c, var(--muted)); font-weight: 600; margin: 0 0 4px; }
+  .rmap-panel-head h2 { font-size: 1.25rem; color: #fff; margin: 0 0 6px; }
+  .rmap-panel-head p { font-size: 0.88rem; color: var(--muted); margin: 0; }
+  .rmap-panel-head p.statement { color: var(--ink); margin-bottom: 6px; }
+  .rmap-groups { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .rmap-filter {
+    margin-top: 12px; width: 100%; padding: 8px 10px; font: inherit; font-size: 0.88rem; color: var(--ink);
+    background: rgba(255, 255, 255, 0.05); border: 1px solid var(--line); border-radius: 6px;
+  }
+  .rmap-filter::placeholder { color: var(--muted); }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 0.78rem;
+    padding: 3px 9px; border-radius: 999px; cursor: pointer; line-height: 1.4; color: var(--ink);
+    border: 1px solid color-mix(in srgb, var(--c) 50%, transparent);
+    background: color-mix(in srgb, var(--c) 14%, transparent);
+  }
+  .chip:hover { background: color-mix(in srgb, var(--c) 30%, transparent); }
+  .chip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c); box-shadow: 0 0 6px var(--c); }
+  .chip .n { color: var(--muted); }
+  .chip.here { font-weight: 600; cursor: default; }
+
+  .rmap-list { overflow-y: auto; padding: 4px 18px 10px; flex: 1; }
+  .rmap-card { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .rmap-card:last-child { border-bottom: none; }
+  .rmap-card h3 { font-size: 0.92rem; line-height: 1.35; margin: 0 0 4px; color: #fff; font-weight: 600; }
+  .rmap-card h3 a { color: inherit; }
+  .rmap-card h3 a:hover { color: #7cc0ff; }
+  .rmap-card .meta { font-size: 0.78rem; color: var(--muted); margin: 0 0 8px; }
+  .rmap-card .award { display: inline-block; font-size: 0.72rem; color: #f4b41a; border: 1px solid rgba(244, 180, 26, 0.45); border-radius: 4px; padding: 1px 6px; margin-bottom: 8px; }
+  .rmap-card .chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .rmap-card.selected { background: rgba(124, 192, 255, 0.1); margin: 0 -18px; padding: 12px 18px; }
+  .rmap-empty { font-size: 0.88rem; color: var(--muted); padding: 16px 0; }
+  .rmap-cta { padding: 12px 18px; border-top: 1px solid var(--line); font-size: 0.85rem; color: var(--muted); margin: 0; }
+  .rmap-cta a { color: #f4b41a; font-weight: 600; }
+
+  @media (max-width: 900px) {
+    .rmap { grid-template-columns: 1fr; }
+    .rmap-stage { min-height: 520px; }
+    .rmap-panel { min-height: 0; max-height: none; }
+    .rmap-list { overflow: visible; }
+  }
+  @media (max-width: 560px) {
+    .rmap-intro h1 { font-size: 2rem; }
+    .rmap-hint { display: none; }
+  }
+</style>
+
+<div class="rmap-band">
+  <div class="container">
+    <div class="rmap-intro">
+      <h1>Research Map</h1>
+      <p>Every Mi<sup>3</sup> Lab paper, placed among the themes it advances. Papers that bridge themes sit between them. Click a theme to zoom in, or press play to watch the lab grow year by year.</p>
+    </div>
+
+    <div class="rmap-awards" id="rmap-awards" hidden></div>
+
+    <div class="rmap">
+      <div class="rmap-stage" id="rmap-stage">
+        <nav class="rmap-crumbs" id="rmap-crumbs" aria-label="Map level"></nav>
+        <p class="rmap-hint" id="rmap-hint"></p>
+        <svg id="rmap-svg" role="img" aria-label="Map of lab papers grouped by research theme"></svg>
+        <div class="rmap-tip" id="rmap-tip"></div>
+        <div class="rmap-time">
+          <button type="button" id="rmap-play" aria-label="Play timeline">&#9654;</button>
+          <span class="yr" id="rmap-yr"></span>
+        </div>
+      </div>
+      <aside class="rmap-panel" aria-live="polite">
+        <div class="rmap-panel-head" id="rmap-head"></div>
+        <div class="rmap-list" id="rmap-list"></div>
+        <p class="rmap-cta" id="rmap-cta"></p>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+(function () {
+  const LAB_EMAIL = '{{ site.email }}';
+  const stage = document.getElementById('rmap-stage');
+  const svg = d3.select('#rmap-svg');
+  const tip = document.getElementById('rmap-tip');
+  const head = document.getElementById('rmap-head');
+  const list = document.getElementById('rmap-list');
+  const crumbs = document.getElementById('rmap-crumbs');
+  const hint = document.getElementById('rmap-hint');
+  const cta = document.getElementById('rmap-cta');
+  const yearLabel = document.getElementById('rmap-yr');
+  const playBtn = document.getElementById('rmap-play');
+
+  const defs = svg.append('defs');
+  const starLayer = svg.append('g');
+  const orbitLayer = svg.append('g');
+  const linkLayer = svg.append('g');
+  const anchorLayer = svg.append('g');
+  const paperLayer = svg.append('g');
+
+  let themes, topics, papers;
+  let scope = { level: 'root' };
+  let selected = null;
+  let filterText = '';
+  let minYear, maxYear, yearMax;
+  let playTimer = null;
+  let W = 0, H = 0;
+  let view;
+  const sim = d3.forceSimulation().alphaDecay(0.022).velocityDecay(0.35).on('tick', tick);
+
+  fetch('{{ "/assets/data/research-map.json" | relative_url }}')
+    .then(r => r.json())
+    .then(init);
+
+  function init(data) {
+    themes = data.themes;
+    topics = new Map();
+    themes.forEach(th => th.topics.forEach(t => topics.set(t.id, Object.assign(t, { theme: th }))));
+    papers = data.papers.map((p, i) => {
+      const ths = [...new Set(p.topics.map(t => topics.get(t).theme))];
+      ths.sort((a, b) => themes.indexOf(a) - themes.indexOf(b));
+      return Object.assign(p, { id: i, themes: ths, placed: false });
+    });
+    minYear = d3.min(papers, p => p.year);
+    maxYear = yearMax = d3.max(papers, p => p.year);
+
+    makeDefs();
+    const awards = papers.filter(p => p.award).length;
+    if (awards) {
+      const box = document.getElementById('rmap-awards');
+      box.innerHTML = `&#9733; ${awards} award-winning papers, marked with gold rings`;
+      box.hidden = false;
+    }
+    playBtn.onclick = () => playTimer ? stopPlay() : play();
+
+    readHash();
+    resize();
+    render(true);
+    new ResizeObserver(() => { resize(); render(false); }).observe(stage);
+    window.addEventListener('popstate', () => { readHash(); render(true); });
+    svg.on('click', e => { if (e.target === svg.node() || e.target.classList.contains('star')) goUp(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') goUp(); });
+  }
+
+  // ---- Timeline ---------------------------------------------------------
+
+  function setYear(y) {
+    yearMax = y;
+    render(false);
+  }
+  function play() {
+    playBtn.innerHTML = '&#10074;&#10074;';
+    playBtn.setAttribute('aria-label', 'Pause timeline');
+    let y = yearMax >= maxYear ? minYear : yearMax + 1;
+    setYear(y);
+    playTimer = setInterval(() => {
+      if (yearMax >= maxYear) return stopPlay();
+      setYear(yearMax + 1);
+    }, 1300);
+  }
+  function stopPlay() {
+    clearInterval(playTimer);
+    playTimer = null;
+    playBtn.innerHTML = '&#9654;';
+    playBtn.setAttribute('aria-label', 'Play timeline');
+  }
+
+  function drawYear() {
+    yearLabel.textContent = `${minYear}–${yearMax}`;
+  }
+
+  // ---- Scope / navigation -------------------------------------------------
+
+  function readHash() {
+    const [kind, id] = decodeURIComponent(location.hash.slice(1)).split('/');
+    if (kind === 'theme' && themes.some(t => t.id === id)) scope = { level: 'theme', id };
+    else if (kind === 'topic' && topics.has(id)) scope = { level: 'topic', id };
+    else scope = { level: 'root' };
+    selected = null;
+  }
+  function go(next) {
+    const hash = next.level === 'root' ? '' : '#' + next.level + '/' + next.id;
+    if (location.hash !== hash) history.pushState(null, '', hash || location.pathname);
+    scope = next; selected = null; render(true);
+  }
+  function goUp() {
+    if (selected) { selected = null; render(false); return; }
+    if (scope.level === 'topic') go({ level: 'theme', id: topics.get(scope.id).theme.id });
+    else if (scope.level === 'theme') go({ level: 'root' });
+  }
+
+  // An anchor is a circle papers are pulled toward. "focus" anchors are the
+  // categories being explored; "portal" anchors sit on an outer ring and show
+  // where the visible papers ALSO belong, so overlap is never hidden.
+  function computeScope() {
+    const minDim = Math.min(W, H);
+    const cx = W / 2, cy = H / 2 + 10;
+    const compact = W < 560;
+    let focus = [], portals = [], scopeAll;
+
+    if (scope.level === 'root') {
+      scopeAll = papers;
+      focus = themes.map(th => ({ key: 'theme:' + th.id, label: th.label, color: th.color,
+        has: p => p.themes.includes(th), nav: { level: 'theme', id: th.id } }));
+    } else if (scope.level === 'theme') {
+      const th = themes.find(t => t.id === scope.id);
+      scopeAll = papers.filter(p => p.themes.includes(th));
+      focus = th.topics.map(t => ({ key: 'topic:' + t.id, label: t.label, color: th.color,
+        has: p => p.topics.includes(t.id), nav: { level: 'topic', id: t.id } }));
+      portals = themes.filter(o => o !== th).map(o => ({ key: 'theme:' + o.id, label: o.label, color: o.color,
+        has: p => p.themes.includes(o), nav: { level: 'theme', id: o.id } }));
+    } else {
+      const t = topics.get(scope.id);
+      scopeAll = papers.filter(p => p.topics.includes(t.id));
+      focus = [{ key: 'topic:' + t.id, label: t.label, color: t.theme.color, has: p => p.topics.includes(t.id), nav: null }];
+      topics.forEach(o => {
+        if (o !== t) portals.push({ key: 'topic:' + o.id, label: o.label, color: o.theme.color,
+          has: p => p.topics.includes(o.id), nav: { level: 'topic', id: o.id } });
+      });
+    }
+    const inScope = scopeAll.filter(p => p.year <= yearMax);
+    focus.forEach(a => { a.full = scopeAll.filter(a.has).length; a.count = inScope.filter(a.has).length; });
+    portals.forEach(a => { a.full = scopeAll.filter(a.has).length; a.count = inScope.filter(a.has).length; });
+    // Only keep portals that share papers at some point in time, so they don't flicker during playback.
+    portals = portals.filter(a => a.full > 0);
+
+    // Size by the full count so bubbles grow, rather than rescale, as the timeline plays.
+    const rInner = focus.length > 1 ? minDim * (compact ? 0.3 : scope.level === 'root' ? 0.28 : 0.22) : 0;
+    const rBody = d3.scaleSqrt().domain([0, d3.max(focus, a => a.full) || 1])
+      .range([0, minDim * (focus.length > 1 ? (compact ? 0.1 : 0.13) : 0.2)]);
+    focus.forEach((a, i) => {
+      const ang = -Math.PI / 2 + (i * 2 * Math.PI) / focus.length;
+      a.x = cx + rInner * Math.cos(ang);
+      a.y = cy + rInner * Math.sin(ang);
+      a.r = Math.max(compact ? 18 : 26, rBody(a.count));
+      a.kind = 'focus';
+    });
+    const rOuterX = Math.min(W / 2 - 115, minDim * 0.43 * (W / minDim > 1.2 ? 1.25 : 1));
+    const rOuterY = Math.min(minDim * 0.43, H / 2 - 85);
+    portals.forEach((a, i) => {
+      const ang = -Math.PI / 2 + Math.PI / Math.max(1, portals.length) + (i * 2 * Math.PI) / portals.length;
+      a.x = cx + rOuterX * Math.cos(ang);
+      a.y = cy + rOuterY * Math.sin(ang);
+      // Point labels away from the centre so neighbouring portals don't collide.
+      a.labelSide = Math.abs(Math.sin(ang)) < 0.6 ? (Math.cos(ang) > 0 ? 'right' : 'left')
+        : Math.sin(ang) > 0 ? 'above' : 'below';
+      a.r = 8 + Math.sqrt(a.count) * 4;
+      a.kind = 'portal';
+    });
+    const orbits = [];
+    if (rInner) orbits.push({ rx: rInner, ry: rInner });
+    if (portals.length && !compact) orbits.push({ rx: rOuterX, ry: rOuterY });
+    // On narrow screens the outer ring doesn't fit; the panel still lists the portals.
+    return { focus, portals, anchors: compact ? focus : focus.concat(portals), inScope, compact, cx, cy, orbits };
+  }
+
+  // ---- Rendering ----------------------------------------------------------
+
+  function resize() {
+    const b = stage.getBoundingClientRect();
+    if (b.width === W && b.height === H) return;
+    W = b.width; H = b.height;
+    svg.attr('viewBox', [0, 0, W, H]);
+    const rnd = d3.randomLcg(42);
+    const stars = d3.range(Math.round((W * H) / 4500)).map(() => ({
+      x: rnd() * W, y: rnd() * H, r: 0.3 + rnd() * 1.1, o: 0.2 + rnd() * 0.6, d: 2 + rnd() * 5,
+    }));
+    starLayer.selectAll('circle').data(stars).join('circle').attr('class', 'star')
+      .attr('cx', s => s.x).attr('cy', s => s.y).attr('r', s => s.r)
+      .style('--o', s => s.o).style('--d', s => s.d + 's');
+  }
+
+  function makeDefs() {
+    const glow = defs.append('filter').attr('id', 'rm-glow').attr('x', '-50%').attr('y', '-50%').attr('width', '200%').attr('height', '200%');
+    glow.append('feGaussianBlur').attr('stdDeviation', 3).attr('result', 'b');
+    const m = glow.append('feMerge');
+    m.append('feMergeNode').attr('in', 'b');
+    m.append('feMergeNode').attr('in', 'SourceGraphic');
+    const colors = new Set(themes.map(t => t.color));
+    colors.forEach(c => {
+      const g = defs.append('radialGradient').attr('id', gradId(c));
+      g.append('stop').attr('offset', '0%').attr('stop-color', c).attr('stop-opacity', 0.42);
+      g.append('stop').attr('offset', '70%').attr('stop-color', c).attr('stop-opacity', 0.14);
+      g.append('stop').attr('offset', '100%').attr('stop-color', c).attr('stop-opacity', 0.04);
+    });
+  }
+  function gradId(c) { return 'rm-g' + c.replace('#', ''); }
+
+  function render(animate) {
+    view = computeScope();
+    const { anchors, inScope } = view;
+    const dotR = scope.level === 'root' ? (view.compact ? 6 : 7.5) : 10;
+
+    // Each paper's target is the weighted centroid of every visible anchor it
+    // belongs to: papers in one category cluster on it, bridging papers settle
+    // between the categories they connect.
+    inScope.forEach(p => {
+      let sx = 0, sy = 0, sw = 0;
+      anchors.forEach(a => {
+        if (!a.has(p)) return;
+        const w = a.kind === 'focus' ? 1 : 0.45;
+        sx += a.x * w; sy += a.y * w; sw += w;
+      });
+      p.tx = sx / sw; p.ty = sy / sw; p.r = dotR;
+      if (!p.placed) {
+        p.x = p.tx + (Math.random() - 0.5) * 30;
+        p.y = p.ty + (Math.random() - 0.5) * 30;
+        p.placed = true;
+      }
+    });
+
+    orbitLayer.selectAll('ellipse').data(view.orbits).join('ellipse').attr('class', 'orbit')
+      .attr('cx', view.cx).attr('cy', view.cy).attr('rx', o => o.rx).attr('ry', o => o.ry);
+    drawAnchors(anchors, animate);
+    drawPapers(inScope, animate);
+    drawLinks();
+    drawCrumbs();
+    drawPanel();
+    drawYear();
+
+    sim.nodes(inScope)
+      .force('x', d3.forceX(d => d.tx).strength(0.14))
+      .force('y', d3.forceY(d => d.ty).strength(0.14))
+      .force('collide', d3.forceCollide(d => d.r + 2.5).iterations(2))
+      .alpha(animate ? 1 : 0.6).restart();
+
+    hint.textContent = scope.level === 'root'
+      ? 'Each dot is a paper, colored by every theme it advances. Gold rings mark award-winning work.'
+      : view.compact ? '' : 'Outer circles show where these papers also belong. Click empty space or press Esc to zoom out.';
+  }
+
+  function drawAnchors(anchors, animate) {
+    const t = svg.transition().duration(animate ? 650 : 400);
+    const sel = anchorLayer.selectAll('g.anchor').data(anchors, a => a.key);
+    sel.exit().transition(t).style('opacity', 0).remove();
+
+    const enter = sel.enter().append('g').attr('class', 'anchor')
+      .attr('tabindex', 0).attr('role', 'button')
+      .attr('transform', a => `translate(${a.x},${a.y})`).style('opacity', 0);
+    enter.append('circle').attr('class', 'body');
+    enter.append('text').attr('class', 'label');
+
+    const all = enter.merge(sel);
+    all.attr('aria-label', a => `${a.label}, ${a.count} papers`)
+      .style('cursor', a => a.nav ? 'pointer' : 'default')
+      .on('click', (e, a) => { e.stopPropagation(); if (a.nav) go(a.nav); })
+      .on('keydown', (e, a) => { if ((e.key === 'Enter' || e.key === ' ') && a.nav) { e.preventDefault(); go(a.nav); } });
+    all.transition(t).style('opacity', 1).attr('transform', a => `translate(${a.x},${a.y})`);
+    all.select('circle.body')
+      .attr('fill', a => a.kind === 'focus' ? `url(#${gradId(a.color)})` : a.color)
+      .transition(t)
+      .attr('r', a => a.r)
+      .attr('fill-opacity', a => a.kind === 'focus' ? 1 : 0.16)
+      .attr('stroke', a => a.color)
+      .attr('stroke-opacity', a => a.kind === 'focus' ? 0.75 : 0.85)
+      .attr('stroke-dasharray', a => a.kind === 'portal' ? '3 3' : null)
+      .attr('stroke-width', 1.5);
+
+    all.select('text.label').each(function (a) {
+      const text = d3.select(this).text(null)
+        .attr('fill', d3.color(a.color).brighter(a.kind === 'focus' ? 1.1 : 0.7))
+        .attr('font-size', a.kind === 'focus' && !view.compact ? 13 : 11)
+        .attr('font-weight', a.kind === 'focus' ? 600 : 500);
+      const lines = wrap(a.label, a.kind === 'focus' ? 18 : 16);
+      lines.push(a.kind === 'focus' ? `${a.count} papers` : `+${a.count} shared`);
+      const lh = a.kind === 'focus' ? 15 : 13;
+      const side = a.kind === 'focus' ? 'above' : a.labelSide;
+      const x = side === 'right' ? a.r + 6 : side === 'left' ? -a.r - 6 : 0;
+      const y0 = side === 'above' ? -a.r - 8 - (lines.length - 1) * lh
+        : side === 'below' ? a.r + 14 : 4 - ((lines.length - 1) * lh) / 2;
+      text.attr('text-anchor', side === 'right' ? 'start' : side === 'left' ? 'end' : 'middle');
+      lines.forEach((ln, i) => text.append('tspan').attr('x', x).attr('y', y0 + i * lh)
+        .attr('font-weight', i === lines.length - 1 ? 400 : null)
+        .attr('fill', i === lines.length - 1 ? '#8fa3bf' : null).text(ln));
+    });
+  }
+
+  const arc = d3.arc().innerRadius(0);
+  function drawPapers(inScope, animate) {
+    const sel = paperLayer.selectAll('g.paper').data(inScope, p => p.id);
+    sel.exit().each(p => { p.placed = false; })
+      .transition().duration(300).attr('transform', p => `translate(${p.x},${p.y}) scale(0)`).remove();
+    const enter = sel.enter().append('g').attr('class', 'paper')
+      .attr('transform', p => `translate(${p.x},${p.y}) scale(0)`);
+    enter.append('g').attr('class', 'pie').attr('filter', 'url(#rm-glow)');
+    enter.append('circle').attr('class', 'ring').attr('fill', 'none');
+    enter.filter(p => p.award).append('circle').attr('class', 'award-ring');
+    enter.each(p => { p.scale = 0; });
+    enter.transition().duration(animate ? 600 : 500).delay(() => Math.random() * 250)
+      .tween('scale', p => { const i = d3.interpolate(0, 1); return t => { p.scale = i(t); }; });
+    // The pop-in tween only updates p.scale; keep redrawing until it finishes
+    // even if the simulation has already cooled.
+    if (!enter.empty()) {
+      const timer = d3.timer(elapsed => { tick(); if (elapsed > 950) timer.stop(); });
+    }
+
+    const all = enter.merge(sel);
+    all.each(function (p) {
+      const g = d3.select(this);
+      const slices = d3.pie().value(1).sort(null)(p.themes);
+      g.select('g.pie').selectAll('path').data(slices).join('path')
+        .attr('d', s => arc.outerRadius(p.r)(s))
+        .attr('fill', s => s.data.color);
+      const ringColor = p === selected ? '#ffffff' : '#040b18';
+      g.select('circle.ring').attr('r', p.r + 1)
+        .attr('stroke', ringColor).attr('stroke-width', p === selected ? 2.5 : 1.5);
+      g.select('circle.award-ring').attr('r', p.r + 4.5);
+    });
+
+    all.classed('dim', p => !!filterText && !matches(p))
+      .attr('tabindex', 0).attr('role', 'button').attr('aria-label', p => p.title)
+      .on('mouseenter', (e, p) => { showTip(e, p); drawLinks(p); })
+      .on('mousemove', (e, p) => showTip(e, p))
+      .on('mouseleave', () => { tip.style.opacity = 0; drawLinks(); })
+      .on('click', (e, p) => { e.stopPropagation(); select(p); })
+      .on('keydown', (e, p) => { if (e.key === 'Enter') select(p); });
+    tick();
+  }
+
+  function drawLinks(hover) {
+    const p = hover || selected;
+    const data = p && view.inScope.includes(p) ? view.anchors.filter(a => a.has(p)).map(a => ({ p, a })) : [];
+    linkLayer.selectAll('path.link').data(data, d => d.a.key)
+      .join('path').attr('class', 'link')
+      .attr('stroke', d => d.a.color)
+      .attr('d', linkPath);
+  }
+  function linkPath(d) {
+    // A gentle arc reads as a "connection" rather than a straight pointer.
+    const mx = (d.p.x + d.a.x) / 2, my = (d.p.y + d.a.y) / 2;
+    const dx = d.a.x - d.p.x, dy = d.a.y - d.p.y;
+    return `M${d.p.x},${d.p.y}Q${mx - dy * 0.15},${my + dx * 0.15} ${d.a.x},${d.a.y}`;
+  }
+
+  function tick() {
+    if (!view) return;
+    const pad = 12;
+    view.inScope.forEach(p => {
+      p.x = Math.max(pad, Math.min(W - pad, p.x));
+      p.y = Math.max(pad + 52, Math.min(H - pad - 52, p.y));
+    });
+    paperLayer.selectAll('g.paper').attr('transform', p => `translate(${p.x},${p.y}) scale(${p.scale ?? 1})`);
+    linkLayer.selectAll('path.link').attr('d', linkPath);
+  }
+
+  function select(p) {
+    selected = selected === p ? null : p;
+    drawPapers(view.inScope, false);
+    drawLinks();
+    drawPanel();
+    const card = list.querySelector(`[data-id="${p.id}"]`);
+    if (card && selected) card.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+
+  function showTip(e, p) {
+    const b = stage.getBoundingClientRect();
+    tip.innerHTML = `${esc(p.title)} <span class="yr">(${p.year})</span>` + (p.award ? `<span class="aw">&#9733; ${esc(p.award)}</span>` : '');
+    tip.style.opacity = 1;
+    const x = e.clientX - b.left + 14, y = e.clientY - b.top + 14;
+    tip.style.left = Math.max(8, Math.min(x, W - 330)) + 'px';
+    tip.style.top = Math.min(y, H - 90) + 'px';
+  }
+
+  // ---- Side panel ---------------------------------------------------------
+
+  function drawCrumbs() {
+    const parts = [{ label: 'All research', nav: { level: 'root' } }];
+    if (scope.level === 'theme') parts.push({ label: themes.find(t => t.id === scope.id).label });
+    if (scope.level === 'topic') {
+      const t = topics.get(scope.id);
+      parts.push({ label: t.theme.label, nav: { level: 'theme', id: t.theme.id } }, { label: t.label });
+    }
+    crumbs.innerHTML = '';
+    parts.forEach((pt, i) => {
+      if (i) crumbs.append('›');
+      const last = i === parts.length - 1;
+      const el = document.createElement(last ? 'span' : 'button');
+      el.textContent = pt.label;
+      if (last) el.className = 'current'; else el.onclick = () => go(pt.nav);
+      crumbs.append(el);
+    });
+  }
+
+  function drawPanel() {
+    const { focus, portals, inScope } = view;
+    const shown = inScope;
+    let kicker = '', kc = null, title, statement = '', blurb, groups, area;
+    const countIn = a => shown.filter(a.has).length;
+
+    if (scope.level === 'root') {
+      title = 'All research';
+      area = 'any of these areas';
+      groups = focus;
+      blurb = 'Pick a theme to explore, or click any dot to see a paper.';
+    } else if (scope.level === 'theme') {
+      const th = themes.find(t => t.id === scope.id);
+      kicker = 'Theme'; kc = th.color; title = th.label; statement = th.blurb || ''; area = th.label;
+      groups = focus;
+      blurb = 'Topics:';
+    } else {
+      const t = topics.get(scope.id);
+      kicker = t.theme.label; kc = t.theme.color; title = t.label; area = t.label;
+      groups = portals.filter(a => countIn(a) > 0);
+      blurb = groups.length ? `${shown.length} papers. These papers also connect to:` : `${shown.length} papers.`;
+    }
+
+    head.innerHTML = (kicker ? `<p class="kicker" style="--c:${kc}">${esc(kicker)}</p>` : '') +
+      `<h2>${esc(title)}</h2>` + (statement ? `<p class="statement">${esc(statement)}</p>` : '') +
+      `<p>${esc(blurb)}</p><div class="rmap-groups"></div>
+      <input class="rmap-filter" type="search" placeholder="Filter by title, author, or venue" aria-label="Filter papers">`;
+    const gbox = head.querySelector('.rmap-groups');
+    groups.forEach(a => gbox.append(chip(a.label, a.color, countIn(a), () => a.nav && go(a.nav))));
+    const input = head.querySelector('.rmap-filter');
+    input.value = filterText;
+    input.oninput = () => { filterText = input.value.trim().toLowerCase(); drawList(shown); drawPapers(inScope, false); };
+    drawList(shown);
+
+    cta.innerHTML = `Interested in collaborating on ${esc(area)}? <a href="mailto:${esc(LAB_EMAIL)}">Get in touch</a>`;
+  }
+
+  function drawList(shown) {
+    const rows = shown.filter(matches).slice().sort((a, b) => b.year - a.year || a.id - b.id);
+    list.innerHTML = rows.length ? '' : '<p class="rmap-empty">No papers match.</p>';
+    rows.forEach(p => {
+      const card = document.createElement('article');
+      card.className = 'rmap-card' + (p === selected ? ' selected' : '');
+      card.dataset.id = p.id;
+      const title = p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a>` : esc(p.title);
+      card.innerHTML = `<h3>${title}</h3><p class="meta">${esc(p.venue)} · ${p.year}</p>` +
+        (p.award ? `<span class="award">&#9733; ${esc(p.award)}</span>` : '') + '<div class="chips"></div>';
+      const box = card.querySelector('.chips');
+      p.topics.forEach(id => {
+        const t = topics.get(id);
+        const here = scope.level === 'topic' && scope.id === id;
+        const c = chip(t.label, t.theme.color, null, here ? null : () => go({ level: 'topic', id }));
+        if (here) c.classList.add('here');
+        box.append(c);
+      });
+      card.addEventListener('mouseenter', () => drawLinks(p));
+      card.addEventListener('mouseleave', () => drawLinks());
+      list.append(card);
+    });
+  }
+
+  function chip(label, color, count, onClick) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip';
+    b.style.setProperty('--c', color);
+    b.innerHTML = `<span class="dot"></span>${esc(label)}${count != null ? ` <span class="n">${count}</span>` : ''}`;
+    if (onClick) b.onclick = onClick; else b.disabled = true;
+    return b;
+  }
+
+  // ---- Helpers ------------------------------------------------------------
+
+  function matches(p) {
+    if (!filterText) return true;
+    return (p.title + ' ' + p.authors + ' ' + p.venue).toLowerCase().includes(filterText);
+  }
+  function wrap(s, n) {
+    const out = [];
+    let line = '';
+    s.split(' ').forEach(w => {
+      if (line && (line + ' ' + w).length > n) { out.push(line); line = w; }
+      else line = line ? line + ' ' + w : w;
+    });
+    if (line) out.push(line);
+    return out;
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+})();
+</script>
