@@ -1,104 +1,220 @@
 {
  "themes": [
   {
-   "id": "vl",
-   "label": "Vision & Language",
-   "color": "#0066cc",
-   "topics": [
-    {
-     "id": "vlm",
-     "label": "Scene Understanding & VQA"
-    },
-    {
-     "id": "langnav",
-     "label": "Language-Guided Driving & Navigation"
-    },
-    {
-     "id": "gen",
-     "label": "Generative & Synthetic Data"
-    }
-   ],
-   "blurb": "Machines that see and explain what they see, so people can question, instruct and audit them in plain language."
-  },
-  {
-   "id": "perc",
-   "label": "Perception",
-   "color": "#2a9d8f",
-   "topics": [
-    {
-     "id": "det",
-     "label": "Object Detection (2D/3D, Open-Set)"
-    },
-    {
-     "id": "lights",
-     "label": "Lights, Signals & Signs"
-    },
-    {
-     "id": "fusion",
-     "label": "Multi-View & Multi-Sensor Fusion"
-    }
-   ],
-   "blurb": "Robust sensing of the road and the world: under occlusion, with missing sensors, and for objects never seen before."
-  },
-  {
-   "id": "hca",
-   "label": "Human-Centered Autonomy",
+   "id": "mob",
+   "label": "Safe, Human-Centered Mobility",
    "color": "#d1495b",
-   "topics": [
+   "blurb": "Autonomy designed around people: the drivers, pedestrians and riders who share the road, and the hazards they face.",
+   "children": [
     {
      "id": "driver",
-     "label": "Driver State & Take-Over"
+     "label": "Drivers in the Loop",
+     "children": [
+      {
+       "id": "takeover",
+       "label": "Take-Over Readiness & Timing"
+      },
+      {
+       "id": "dstate",
+       "label": "Driver Activity & Impairment"
+      }
+     ]
     },
     {
      "id": "vru",
-     "label": "Pedestrians & Vulnerable Road Users"
+     "label": "Pedestrians & Accessible Mobility",
+     "children": [
+      {
+       "id": "ped",
+       "label": "Pedestrian Intent & Behavior"
+      },
+      {
+       "id": "access",
+       "label": "Accessibility"
+      }
+     ]
+    },
+    {
+     "id": "roadsafety",
+     "label": "Road Safety & Incidents",
+     "children": [
+      {
+       "id": "crash",
+       "label": "Crash & Incident Data"
+      },
+      {
+       "id": "hazard",
+       "label": "Roadway Hazards & Work Zones"
+      },
+      {
+       "id": "failsafe",
+       "label": "Fail-Safe & Trustworthy Autonomy"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lang",
+   "label": "Language & Interaction",
+   "color": "#0066cc",
+   "blurb": "Machines that understand, explain and take direction in plain language, so people can question, instruct and audit them.",
+   "children": [
+    {
+     "id": "scene",
+     "label": "Scene Understanding",
+     "children": [
+      {
+       "id": "vqa",
+       "label": "Visual Question Answering"
+      },
+      {
+       "id": "explain",
+       "label": "Captioning & Explanation"
+      },
+      {
+       "id": "robustvlm",
+       "label": "Robust & Generalizable VLMs"
+      }
+     ]
+    },
+    {
+     "id": "instruct",
+     "label": "Instruction-Following Autonomy",
+     "children": [
+      {
+       "id": "vla",
+       "label": "Vision-Language-Action Planning"
+      },
+      {
+       "id": "humancmd",
+       "label": "Gestures & Human Commands"
+      }
+     ]
     },
     {
      "id": "plan",
      "label": "Prediction & Planning"
+    }
+   ]
+  },
+  {
+   "id": "perc",
+   "label": "Robust Perception",
+   "color": "#2a9d8f",
+   "blurb": "Seeing reliably in the real world: under occlusion, with missing or degraded sensors, and for objects never seen before.",
+   "children": [
+    {
+     "id": "openworld",
+     "label": "Open-World Detection",
+     "children": [
+      {
+       "id": "zeroshot",
+       "label": "Zero-Shot & Novel Hazards"
+      },
+      {
+       "id": "det3d",
+       "label": "3D Object Detection"
+      }
+     ]
     },
     {
-     "id": "safety",
-     "label": "Safety Assessment"
+     "id": "signals",
+     "label": "Lights, Signals & Signs",
+     "children": [
+      {
+       "id": "vlights",
+       "label": "Vehicle Lights"
+      },
+      {
+       "id": "signs",
+       "label": "Traffic Lights & Signs"
+      }
+     ]
+    },
+    {
+     "id": "sensing",
+     "label": "Multi-Sensor Perception",
+     "children": [
+      {
+       "id": "lidar",
+       "label": "LiDAR & 3D Sensing"
+      },
+      {
+       "id": "fusion",
+       "label": "Multi-View & Multi-Modal Fusion"
+      }
+     ]
     }
-   ],
-   "blurb": "Autonomy designed around people: drivers, pedestrians and everyone else sharing the road."
+   ]
   },
   {
    "id": "data",
-   "label": "Data & Learning",
+   "label": "Data-Efficient Learning",
    "color": "#e09f3e",
-   "topics": [
+   "blurb": "Getting more from less data: choosing what is worth labeling, mining the rare events that matter, and synthesizing the rest.",
+   "children": [
     {
      "id": "al",
-     "label": "Active Learning & Data Curation"
+     "label": "Active Learning"
     },
     {
-     "id": "datasets",
-     "label": "Datasets & Benchmarks"
+     "id": "mining",
+     "label": "Scenario Mining & Curation"
+    },
+    {
+     "id": "synth",
+     "label": "Generative & Synthetic Data"
+    },
+    {
+     "id": "bench",
+     "label": "Datasets & Benchmarks",
+     "children": [
+      {
+       "id": "safebench",
+       "label": "Driving Safety Benchmarks"
+      },
+      {
+       "id": "langbench",
+       "label": "Language & Interaction Datasets"
+      }
+     ]
     }
-   ],
-   "blurb": "Getting more from less data: choosing what is worth labeling, and building the datasets the field relies on."
+   ]
   },
   {
    "id": "soc",
-   "label": "Creativity & Society",
+   "label": "Creative & Societal AI",
    "color": "#7b5ea7",
-   "topics": [
+   "blurb": "Imagination at work: AI for music and the arts, and for courts, farms, classrooms and clinics.",
+   "children": [
     {
      "id": "music",
-     "label": "Music & Creative Interaction"
+     "label": "Music & the Arts",
+     "children": [
+      {
+       "id": "improv",
+       "label": "Human-Machine Musical Interaction"
+      },
+      {
+       "id": "musicml",
+       "label": "Music Analysis & Generation"
+      }
+     ]
     },
     {
-     "id": "access",
-     "label": "Accessibility & Education"
+     "id": "civic",
+     "label": "Law, Trust & Civic Tech"
     },
     {
-     "id": "society",
-     "label": "Agriculture, Legal & Civic AI"
+     "id": "agri",
+     "label": "Agriculture"
+    },
+    {
+     "id": "healthedu",
+     "label": "Health & Education"
     }
-   ],
-   "blurb": "The same tools, applied to music, accessibility, education, agriculture and civic life."
+   ]
   }
  ],
  "papers": [
@@ -108,9 +224,8 @@
    "venue": "IEEE International Conference on Intelligent Transportation Systems (ITSC)",
    "authors": "A. Martinez-Sanchez, K. Ng, W. Maia, L. Fleig, M. Keskar, E. Maquiling, Y. Tandon, P. Roy, M. Trivedi, R. Greer",
    "topics": [
-    "vlm",
-    "plan",
-    "safety"
+    "hazard",
+    "vla"
    ]
   },
   {
@@ -119,9 +234,8 @@
    "venue": "International Technical Conference on the Enhanced Safety of Vehicles (ESV)",
    "authors": "R. Greer, M. Keskar, A. Martinez-Sanchez, P. Roy, S. Shriram, M. Trivedi",
    "topics": [
-    "vlm",
-    "plan",
-    "safety"
+    "failsafe",
+    "vqa"
    ]
   },
   {
@@ -130,8 +244,7 @@
    "venue": "International Technical Conference on the Enhanced Safety of Vehicles (ESV)",
    "authors": "R. Greer, L. Fleig, M. Keskar, E. Maquiling, G. Tapia Lopez, A. Martinez-Sanchez, P. Roy, J. Rattigan, M. Sur, A. Vidrio, T. Marcotte, M. Trivedi",
    "topics": [
-    "driver",
-    "vlm",
+    "dstate",
     "fusion"
    ]
   },
@@ -141,8 +254,8 @@
    "venue": "IEEE Intelligent Vehicles Symposium (IV)",
    "authors": "A. Martinez-Sanchez, P. Roy, R. Greer",
    "topics": [
-    "langnav",
-    "plan"
+    "vla",
+    "humancmd"
    ]
   },
   {
@@ -151,8 +264,8 @@
    "venue": "CVPR Workshop on Misinformation Detection",
    "authors": "V. Inukollu, P. Montoya, R. Greer, A. Ukani, K. Izhikevich, E. Fernandes, S. Savage, A. C. Snoeren",
    "topics": [
-    "society",
-    "det"
+    "zeroshot",
+    "civic"
    ]
   },
   {
@@ -162,7 +275,7 @@
    "authors": "R. Greer, L. Fleig, S. Dubnov",
    "url": "https://direct.mit.edu/leon/article-abstract/doi/10.1162/leon_a_02742/128801/ImproVision-Visual-Communication-and-Human",
    "topics": [
-    "music"
+    "improv"
    ]
   },
   {
@@ -172,9 +285,8 @@
    "authors": "A. Martinez-Sanchez, R. Greer",
    "url": "https://arxiv.org/abs/2611.20631",
    "topics": [
-    "langnav",
-    "vlm",
-    "datasets"
+    "vla",
+    "langbench"
    ]
   },
   {
@@ -185,7 +297,7 @@
    "url": "https://arxiv.org/abs/2611.21945",
    "topics": [
     "access",
-    "det"
+    "safebench"
    ]
   },
   {
@@ -195,8 +307,7 @@
    "authors": "W. Maia, A. Martinez-Sanchez, M. Keskar, R. Greer",
    "url": "https://arxiv.org/abs/2611.19839",
    "topics": [
-    "access",
-    "vru"
+    "access"
    ]
   },
   {
@@ -206,9 +317,8 @@
    "authors": "P. Roy, Y. Tandon, M. Blennemann, G. Tapia Lopez, A. Martinez-Sanchez, M. Trivedi, R. Greer",
    "url": "https://arxiv.org/abs/2609.38028",
    "topics": [
-    "langnav",
-    "plan",
-    "datasets"
+    "vla",
+    "langbench"
    ]
   },
   {
@@ -218,8 +328,8 @@
    "authors": "K. Panda, W. Maia, V. Agarwal, R. Greer",
    "url": "https://arxiv.org/abs/2607.16938",
    "topics": [
-    "vlm",
-    "safety"
+    "failsafe",
+    "explain"
    ]
   },
   {
@@ -229,8 +339,8 @@
    "authors": "Y. Tandon, G. Tapia Lopez, M. Blennemann, M. Trivedi, R. Greer",
    "url": "https://arxiv.org/abs/2606.29115",
    "topics": [
-    "safety",
-    "driver",
+    "takeover",
+    "failsafe",
     "plan"
    ]
   },
@@ -241,8 +351,7 @@
    "authors": "Y. Chen, R. Greer",
    "url": "https://arxiv.org/abs/2601.12010",
    "topics": [
-    "vlm",
-    "al"
+    "mining"
    ]
   },
   {
@@ -252,7 +361,7 @@
    "authors": "A. Ukani, R. Greer, K. Izhikevich, E. Fernandes, A. C. Snoeren, S. Savage",
    "url": "https://www.usenix.org/conference/usenixsecurity26/presentation/ukani",
    "topics": [
-    "society"
+    "civic"
    ]
   },
   {
@@ -263,9 +372,9 @@
    "url": "https://openaccess.thecvf.com/content/CVPR2025W/DriveX/html/Bossen_Can_Vision-Language_Models_Understand_and_Interpret_Dynamic_Gestures_from_Pedestrians_CVPRW_2025_paper.html",
    "award": "Best Application Paper Award",
    "topics": [
-    "vru",
-    "vlm",
-    "datasets"
+    "ped",
+    "humancmd",
+    "langbench"
    ]
   },
   {
@@ -276,7 +385,7 @@
    "url": "https://openaccess.thecvf.com/content/WACV2025W/LLVM-AD/html/Keskar_Evaluating_Multimodal_Vision-Language_Model_Prompting_Strategies_for_Visual_Question_Answering_WACVW_2025_paper.html",
    "award": "Bosch Best Paper Award",
    "topics": [
-    "vlm"
+    "vqa"
    ]
   },
   {
@@ -288,8 +397,7 @@
    "award": "1st Place, Navigation Instruction Generation Challenge",
    "topics": [
     "access",
-    "langnav",
-    "vlm"
+    "humancmd"
    ]
   },
   {
@@ -299,9 +407,8 @@
    "authors": "R. Greer, B. Antoniussen, A. Møgelmose, M. Trivedi",
    "url": "https://openaccess.thecvf.com/content/WACV2025/html/Greer_Language-Driven_Active_Learning_for_Diverse_Open-Set_3D_Object_Detection_WACV_2025_paper.html",
    "topics": [
-    "al",
-    "det",
-    "vlm"
+    "det3d",
+    "al"
    ]
   },
   {
@@ -311,9 +418,8 @@
    "authors": "S. Shriram, S. Perisetla, A. Keskar, H. Krishnaswamy, T. E. W. Bossen, R. Greer",
    "url": "https://arxiv.org/abs/2504.13399",
    "topics": [
-    "det",
-    "vlm",
-    "safety"
+    "hazard",
+    "zeroshot"
    ]
   },
   {
@@ -323,8 +429,7 @@
    "authors": "M. Keskar, R. Greer, A. Gopalkrishnan, N. Deo, M. Trivedi",
    "url": "https://ieeexplore.ieee.org/document/10856589",
    "topics": [
-    "lights",
-    "det"
+    "vlights"
    ]
   },
   {
@@ -334,7 +439,7 @@
    "authors": "R. Ornelas, A. Chao, S. Gupta, E. Chao, R. Greer",
    "url": "https://openaccess.thecvf.com/content/ICCV2025W/ROAD/html/Ornelas_Improving_Event-Phase_Captions_in_Multi-View_Urban_Traffic_Videos_via_Prompt-Aware_ICCVW_2025_paper.html",
    "topics": [
-    "vlm",
+    "explain",
     "fusion"
    ]
   },
@@ -345,8 +450,8 @@
    "authors": "G. Roque, E. Maquiling, J. G. T. Lopez, R. Greer",
    "url": "https://arxiv.org/abs/2505.03174",
    "topics": [
-    "langnav",
-    "al"
+    "mining",
+    "langbench"
    ]
   },
   {
@@ -366,9 +471,9 @@
    "authors": "S. Kirchner, N. Purschke, R. Greer, A. C. Knoll",
    "url": "https://arxiv.org/abs/2509.07463",
    "topics": [
-    "gen",
-    "fusion",
-    "vlm"
+    "robustvlm",
+    "lidar",
+    "synth"
    ]
   },
   {
@@ -378,7 +483,7 @@
    "authors": "R. Greer, L. Fleig, S. Dubnov",
    "url": "https://transactions.ismir.net/articles/10.5334/tismir.223",
    "topics": [
-    "music"
+    "improv"
    ]
   },
   {
@@ -388,8 +493,8 @@
    "authors": "W. Zimmer, R. Greer, X. Zhou, R. Song, H. Cao, D. Lehmberg, M. Pavel, et al.",
    "url": "https://openaccess.thecvf.com/content/ICCV2025/html/Zimmer_Towards_Vision_Zero_The_TUM_Traffic_Accid3nD_Dataset_ICCV_2025_paper.html",
    "topics": [
-    "datasets",
-    "safety"
+    "crash",
+    "safebench"
    ]
   },
   {
@@ -399,7 +504,7 @@
    "authors": "L. Ullrich, W. Zimmer, R. Greer, K. Graichen, A. C. Knoll, M. Trivedi",
    "url": "https://ieeexplore.ieee.org/document/10810017",
    "topics": [
-    "safety"
+    "failsafe"
    ]
   },
   {
@@ -409,8 +514,8 @@
    "authors": "M. Gupta, P. Desai, R. Greer",
    "url": "https://arxiv.org/abs/2510.21757",
    "topics": [
-    "society",
-    "vlm"
+    "robustvlm",
+    "agri"
    ]
   },
   {
@@ -420,8 +525,8 @@
    "authors": "L. Choi, R. Greer",
    "url": "https://arxiv.org/abs/2505.09139",
    "topics": [
-    "vlm",
-    "det"
+    "robustvlm",
+    "zeroshot"
    ]
   },
   {
@@ -431,7 +536,7 @@
    "authors": "Y. Wang, S. Xing, C. Can, R. Li, H. Hua, K. Tian, ..., R. Greer, et al.",
    "url": "https://arxiv.org/abs/2505.08854",
    "topics": [
-    "gen"
+    "synth"
    ]
   },
   {
@@ -441,8 +546,8 @@
    "authors": "P. Roy, S. Perisetla, S. Shriram, H. Krishnaswamy, A. Keskar, R. Greer",
    "url": "https://arxiv.org/abs/2412.05893",
    "topics": [
-    "langnav",
-    "datasets"
+    "vla",
+    "langbench"
    ]
   },
   {
@@ -452,7 +557,7 @@
    "authors": "W. Zimmer, R. Pranamulia, X. Zhou, J. Zhang, C. Wei, R. Greer, J. S. B. Perez, M. Liu, H. Caesar, M. Trivedi, A. Knoll",
    "url": "https://doi.org/10.1109/ITSC60802.2025.11423477",
    "topics": [
-    "fusion"
+    "lidar"
    ]
   },
   {
@@ -463,6 +568,7 @@
    "url": "https://doi.org/10.1109/ITSC60802.2025.11423425",
    "topics": [
     "plan",
+    "fusion",
     "al"
    ]
   },
@@ -473,8 +579,7 @@
    "authors": "Y. Chen, R. Greer",
    "url": "https://doi.org/10.1109/ICCVW69036.2025.00191",
    "topics": [
-    "vlm",
-    "al"
+    "mining"
    ]
   },
   {
@@ -484,7 +589,7 @@
    "authors": "A. Wang, R. Greer",
    "url": "https://doi.org/10.1109/SMC58881.2025.11343131",
    "topics": [
-    "access"
+    "healthedu"
    ]
   },
   {
@@ -494,8 +599,8 @@
    "authors": "M. Gupta, A. Mangla, P. Desai, R. Greer",
    "url": "https://doi.org/10.1109/ICIPW68931.2025.11386079",
    "topics": [
-    "society",
-    "vlm"
+    "robustvlm",
+    "agri"
    ]
   },
   {
@@ -505,7 +610,7 @@
    "authors": "L. Choi, R. Greer",
    "url": "https://doi.org/10.1109/MIPR67560.2025.00009",
    "topics": [
-    "datasets"
+    "mining"
    ]
   },
   {
@@ -515,7 +620,7 @@
    "authors": "V. Seth, R. Petkar, S. Ayyagari, S. Cai, A. Goyal, S. Kirchner, R. Greer",
    "url": "https://doi.org/10.1109/VTC2025-Spring65109.2025.11174719",
    "topics": [
-    "safety",
+    "hazard",
     "fusion"
    ]
   },
@@ -526,7 +631,7 @@
    "authors": "R. Greer, A. Ukani, K. Izhikevich, E. Fernandes, S. Savage, A. C. Snoeren",
    "url": "https://arxiv.org/abs/2505.18925",
    "topics": [
-    "society"
+    "civic"
    ]
   },
   {
@@ -536,8 +641,7 @@
    "authors": "Y. Chen, R. Greer",
    "url": "https://arxiv.org/abs/2506.11124",
    "topics": [
-    "vlm",
-    "al"
+    "mining"
    ]
   },
   {
@@ -547,8 +651,7 @@
    "authors": "R. Patibandla, R. Greer",
    "url": "https://arxiv.org/abs/2505.22969",
    "topics": [
-    "driver",
-    "safety"
+    "dstate"
    ]
   },
   {
@@ -558,8 +661,8 @@
    "authors": "W. Zimmer, R. Greer, X. Zhou, R. Song, M. Pavel, D. Lehmberg, A. Ghita, A. Gopalkrishnan, M. Trivedi, A. Knoll",
    "url": "https://arxiv.org/abs/2508.14567",
    "topics": [
-    "datasets",
-    "safety"
+    "crash",
+    "safebench"
    ]
   },
   {
@@ -569,7 +672,7 @@
    "authors": "A. Gopalkrishnan, R. Greer, M. Trivedi",
    "url": "https://arxiv.org/abs/2403.19838",
    "topics": [
-    "vlm"
+    "vqa"
    ]
   },
   {
@@ -579,7 +682,7 @@
    "authors": "A. Alofi, R. Greer, A. Gopalkrishnan, M. Trivedi",
    "url": "https://ieeexplore.ieee.org/document/10588644",
    "topics": [
-    "vru",
+    "ped",
     "plan"
    ]
   },
@@ -590,8 +693,8 @@
    "authors": "R. Greer, A. Gopalkrishnan, M. Keskar, M. Trivedi",
    "url": "https://www.sciencedirect.com/science/article/pii/S0167865524000114",
    "topics": [
-    "lights",
-    "datasets"
+    "vlights",
+    "safebench"
    ]
   },
   {
@@ -601,9 +704,9 @@
    "authors": "A. Ghita, B. Antoniussen, W. Zimmer, R. Greer, C. Creß, A. Møgelmose, A. Knoll",
    "url": "https://ieeexplore.ieee.org/document/10588579",
    "topics": [
-    "al",
-    "det",
-    "fusion"
+    "det3d",
+    "lidar",
+    "al"
    ]
   },
   {
@@ -613,8 +716,8 @@
    "authors": "R. Greer, B. Antoniussen, M. V. Andersen, A. Møgelmose, M. Trivedi",
    "url": "https://arxiv.org/abs/2401.16634",
    "topics": [
-    "al",
-    "det"
+    "det3d",
+    "al"
    ]
   },
   {
@@ -624,9 +727,9 @@
    "authors": "R. Greer, M. Trivedi",
    "url": "https://arxiv.org/abs/2402.07320",
    "topics": [
-    "al",
-    "vlm",
-    "safety"
+    "explain",
+    "zeroshot",
+    "al"
    ]
   },
   {
@@ -636,8 +739,8 @@
    "authors": "S. Mohamed, W. Zimmer, R. Greer, A. A. Ghita, M. Castillón-Santana, A. Knoll",
    "url": "https://link.springer.com/chapter/10.1007/978-3-031-73411-3_13",
    "topics": [
-    "det",
-    "gen"
+    "det3d",
+    "synth"
    ]
   },
   {
@@ -647,7 +750,7 @@
    "authors": "R. Greer, L. Fleig, S. Dubnov",
    "url": "https://link.springer.com/chapter/10.1007/978-3-031-55722-4_16",
    "topics": [
-    "music"
+    "improv"
    ]
   },
   {
@@ -657,8 +760,8 @@
    "authors": "L. Choi, R. Greer",
    "url": "https://ieeexplore.ieee.org/document/10757647",
    "topics": [
-    "vlm",
-    "vru"
+    "ped",
+    "zeroshot"
    ]
   },
   {
@@ -668,8 +771,7 @@
    "authors": "M. V. Andersen, R. Greer, A. Møgelmose, M. Trivedi",
    "url": "https://ieeexplore.ieee.org/document/10588481",
    "topics": [
-    "gen",
-    "fusion"
+    "synth"
    ]
   },
   {
@@ -679,9 +781,8 @@
    "authors": "R. Greer",
    "url": "https://escholarship.org/uc/item/9kp868jx",
    "topics": [
-    "driver",
-    "lights",
-    "safety"
+    "takeover",
+    "signs"
    ]
   },
   {
@@ -691,8 +792,8 @@
    "authors": "R. Greer, M. V. Andersen, A. Møgelmose, M. Trivedi",
    "url": "https://arxiv.org/abs/2404.14906",
    "topics": [
-    "driver",
-    "vlm"
+    "dstate",
+    "robustvlm"
    ]
   },
   {
@@ -702,7 +803,7 @@
    "authors": "M. Gupta, R. Greer",
    "url": "https://doi.org/10.1109/URTC65039.2024.10937649",
    "topics": [
-    "society"
+    "civic"
    ]
   },
   {
@@ -712,7 +813,7 @@
    "authors": "R. Greer, A. Gopalkrishnan, J. Landgren, L. Rakla, A. Gopalan, M. Trivedi",
    "url": "https://ieeexplore.ieee.org/document/10186702",
    "topics": [
-    "lights"
+    "signs"
    ]
   },
   {
@@ -722,7 +823,7 @@
    "authors": "A. Gopalkrishnan, R. Greer, M. Keskar, M. Trivedi",
    "url": "https://arxiv.org/abs/2307.14571",
    "topics": [
-    "lights"
+    "vlights"
    ]
   },
   {
@@ -732,7 +833,7 @@
    "authors": "R. Greer, A. Gopalkrishnan, N. Deo, A. Rangesh, M. Trivedi",
    "url": "https://www-esv.nhtsa.dot.gov/Proceedings/27/27ESV-000139.pdf",
    "topics": [
-    "lights"
+    "signs"
    ]
   },
   {
@@ -742,7 +843,7 @@
    "authors": "R. Greer, N. Deo, A. Rangesh, P. Gunaratne, M. Trivedi",
    "url": "https://www-esv.nhtsa.dot.gov/Proceedings/27/27ESV-000138.pdf",
    "topics": [
-    "driver"
+    "takeover"
    ]
   },
   {
@@ -752,8 +853,7 @@
    "authors": "R. Greer, S. Desai, L. Rakla, A. Gopalkrishnan, A. Alofi, M. Trivedi",
    "url": "https://ieeexplore.ieee.org/document/10186777",
    "topics": [
-    "vru",
-    "safety"
+    "ped"
    ]
   },
   {
@@ -763,8 +863,8 @@
    "authors": "R. Greer, M. Trivedi",
    "url": "https://arxiv.org/abs/2301.12592",
    "topics": [
-    "fusion",
-    "driver"
+    "dstate",
+    "fusion"
    ]
   },
   {
@@ -774,8 +874,8 @@
    "authors": "M. Agarwal, R. Greer",
    "url": "https://ieeexplore.ieee.org/document/10465417",
    "topics": [
-    "music",
-    "access"
+    "musicml",
+    "healthedu"
    ]
   },
   {
@@ -785,7 +885,7 @@
    "authors": "S. Dubnov, R. Greer",
    "url": "https://www.routledge.com/Deep-and-Shallow-Machine-Learning-in-Music-and-Audio/Dubnov-Greer/p/book/9781032394886",
    "topics": [
-    "music"
+    "musicml"
    ]
   },
   {
@@ -795,7 +895,7 @@
    "authors": "C. Hsu, R. Greer",
    "url": "https://doi.org/10.1109/ISM59092.2023.00044",
    "topics": [
-    "music"
+    "musicml"
    ]
   },
   {
@@ -805,7 +905,7 @@
    "authors": "A. Chen, R. Greer",
    "url": "https://doi.org/10.1109/UEMCON59035.2023.10316147",
    "topics": [
-    "music"
+    "musicml"
    ]
   },
   {
@@ -815,8 +915,7 @@
    "authors": "C. Hsu, R. Greer",
    "url": "https://arxiv.org/abs/2309.08027",
    "topics": [
-    "music",
-    "gen"
+    "musicml"
    ]
   },
   {
@@ -826,8 +925,7 @@
    "authors": "S. Bhatia, R. Greer",
    "url": "https://doi.org/10.1109/URTC60662.2023.10534954",
    "topics": [
-    "safety",
-    "det"
+    "hazard"
    ]
   },
   {
@@ -837,9 +935,8 @@
    "authors": "R. Greer, J. Isa, N. Deo, A. Rangesh, M. Trivedi",
    "url": "https://openaccess.thecvf.com/content/WACV2022/html/Greer_On_Salience-Sensitive_Sign_Classification_in_Autonomous_Vehicle_Path_Planning_Experimental_WACV_2022_paper.html",
    "topics": [
-    "lights",
-    "datasets",
-    "plan"
+    "plan",
+    "signs"
    ]
   },
   {
@@ -849,7 +946,7 @@
    "authors": "R. Greer, M. Trivedi",
    "url": "https://ml4ad.github.io/files/papers2022/From%20Pedestrian%20Detection%20to%20Crosswalk%20Estimation:%20An%20EM%20Algorithm%20and%20Analysis%20on%20Diverse%20Datasets.pdf",
    "topics": [
-    "vru"
+    "ped"
    ]
   },
   {
@@ -869,7 +966,7 @@
    "authors": "A. Rangesh, N. Deo, R. Greer, P. Gunaratne, M. Trivedi",
    "url": "https://ieeexplore.ieee.org/document/9564927",
    "topics": [
-    "driver"
+    "takeover"
    ]
   },
   {
@@ -879,7 +976,7 @@
    "authors": "A. Rangesh, N. Deo, R. Greer, P. Gunaratne, M. Trivedi",
    "url": "https://arxiv.org/abs/2107.12932",
    "topics": [
-    "driver"
+    "takeover"
    ]
   },
   {
@@ -889,7 +986,7 @@
    "authors": "R. Greer, S. Dubnov",
    "url": "https://www.scitepress.org/Papers/2021/104011/104011.pdf",
    "topics": [
-    "access"
+    "healthedu"
    ]
   }
  ]

@@ -66,7 +66,7 @@ title: Research Map
   .anchor circle.body { transition: fill-opacity 0.2s ease, stroke-width 0.2s ease; }
   .anchor:hover circle.body, .anchor:focus-visible circle.body { stroke-width: 2.5; }
   .anchor:focus { outline: none; }
-  .anchor text {
+  .alabel text {
     font-family: inherit; pointer-events: none;
     paint-order: stroke; stroke: rgba(4, 11, 24, 0.85); stroke-width: 4px; stroke-linejoin: round;
   }
@@ -179,9 +179,11 @@ title: Research Map
   const linkLayer = svg.append('g');
   const anchorLayer = svg.append('g');
   const paperLayer = svg.append('g');
+  // Labels sit above the paper dots so text is never hidden behind them.
+  const labelLayer = svg.append('g').style('pointer-events', 'none');
 
-  let themes, topics, papers;
-  let scope = { level: 'root' };
+  let themes, nodes, papers;
+  let scope = null; // the category node being explored; null is the whole map
   let selected = null;
   let filterText = '';
   let minYear, maxYear, yearMax;
@@ -196,13 +198,23 @@ title: Research Map
 
   function init(data) {
     themes = data.themes;
-    topics = new Map();
-    themes.forEach(th => th.topics.forEach(t => topics.set(t.id, Object.assign(t, { theme: th }))));
+    // The taxonomy is a tree of any depth: themes > topics > subtopics.
+    // Papers are tagged with the leaves; every ancestor collects them too.
+    nodes = new Map();
+    const index = (n, parent, theme, depth) => {
+      Object.assign(n, { parent, theme, depth, color: theme.color, children: n.children || [], papers: new Set() });
+      nodes.set(n.id, n);
+      n.children.forEach(c => index(c, n, theme, depth + 1));
+    };
+    themes.forEach(th => index(th, null, th, 1));
     papers = data.papers.map((p, i) => {
-      const ths = [...new Set(p.topics.map(t => topics.get(t).theme))];
+      const ths = [...new Set(p.topics.map(t => nodes.get(t).theme))];
       ths.sort((a, b) => themes.indexOf(a) - themes.indexOf(b));
       return Object.assign(p, { id: i, themes: ths, placed: false });
     });
+    papers.forEach(p => p.topics.forEach(id => {
+      for (let n = nodes.get(id); n; n = n.parent) n.papers.add(p);
+    }));
     minYear = d3.min(papers, p => p.year);
     maxYear = yearMax = d3.max(papers, p => p.year);
 
@@ -254,21 +266,17 @@ title: Research Map
   // ---- Scope / navigation -------------------------------------------------
 
   function readHash() {
-    const [kind, id] = decodeURIComponent(location.hash.slice(1)).split('/');
-    if (kind === 'theme' && themes.some(t => t.id === id)) scope = { level: 'theme', id };
-    else if (kind === 'topic' && topics.has(id)) scope = { level: 'topic', id };
-    else scope = { level: 'root' };
+    scope = nodes.get(decodeURIComponent(location.hash.slice(1))) || null;
     selected = null;
   }
-  function go(next) {
-    const hash = next.level === 'root' ? '' : '#' + next.level + '/' + next.id;
+  function go(node) {
+    const hash = node ? '#' + node.id : '';
     if (location.hash !== hash) history.pushState(null, '', hash || location.pathname);
-    scope = next; selected = null; render(true);
+    scope = node; selected = null; render(true);
   }
   function goUp() {
     if (selected) { selected = null; render(false); return; }
-    if (scope.level === 'topic') go({ level: 'theme', id: topics.get(scope.id).theme.id });
-    else if (scope.level === 'theme') go({ level: 'root' });
+    if (scope) go(scope.parent);
   }
 
   // An anchor is a circle papers are pulled toward. "focus" anchors are the
@@ -278,26 +286,18 @@ title: Research Map
     const minDim = Math.min(W, H);
     const cx = W / 2, cy = H / 2 + 10;
     const compact = W < 560;
-    let focus = [], portals = [], scopeAll;
+    const anchorFor = n => ({ key: n.id, label: n.label, color: n.color, has: p => n.papers.has(p), nav: n });
+    let focus, portals = [], scopeAll;
 
-    if (scope.level === 'root') {
+    if (!scope) {
       scopeAll = papers;
-      focus = themes.map(th => ({ key: 'theme:' + th.id, label: th.label, color: th.color,
-        has: p => p.themes.includes(th), nav: { level: 'theme', id: th.id } }));
-    } else if (scope.level === 'theme') {
-      const th = themes.find(t => t.id === scope.id);
-      scopeAll = papers.filter(p => p.themes.includes(th));
-      focus = th.topics.map(t => ({ key: 'topic:' + t.id, label: t.label, color: th.color,
-        has: p => p.topics.includes(t.id), nav: { level: 'topic', id: t.id } }));
-      portals = themes.filter(o => o !== th).map(o => ({ key: 'theme:' + o.id, label: o.label, color: o.color,
-        has: p => p.themes.includes(o), nav: { level: 'theme', id: o.id } }));
+      focus = themes.map(anchorFor);
     } else {
-      const t = topics.get(scope.id);
-      scopeAll = papers.filter(p => p.topics.includes(t.id));
-      focus = [{ key: 'topic:' + t.id, label: t.label, color: t.theme.color, has: p => p.topics.includes(t.id), nav: null }];
-      topics.forEach(o => {
-        if (o !== t) portals.push({ key: 'topic:' + o.id, label: o.label, color: o.theme.color,
-          has: p => p.topics.includes(o.id), nav: { level: 'topic', id: o.id } });
+      scopeAll = papers.filter(p => scope.papers.has(p));
+      focus = scope.children.length ? scope.children.map(anchorFor) : [Object.assign(anchorFor(scope), { nav: null })];
+      // Portals: the other categories at this level (or shallower leaves) that share papers with this one.
+      nodes.forEach(o => {
+        if (o !== scope && (o.depth === scope.depth || (!o.children.length && o.depth < scope.depth))) portals.push(anchorFor(o));
       });
     }
     const inScope = scopeAll.filter(p => p.year <= yearMax);
@@ -307,11 +307,12 @@ title: Research Map
     portals = portals.filter(a => a.full > 0);
 
     // Size by the full count so bubbles grow, rather than rescale, as the timeline plays.
-    const rInner = focus.length > 1 ? minDim * (compact ? 0.3 : scope.level === 'root' ? 0.28 : 0.22) : 0;
+    const rInner = focus.length > 1 ? minDim * (compact ? 0.3 : !scope ? 0.28 : 0.22) : 0;
     const rBody = d3.scaleSqrt().domain([0, d3.max(focus, a => a.full) || 1])
       .range([0, minDim * (focus.length > 1 ? (compact ? 0.1 : 0.13) : 0.2)]);
     focus.forEach((a, i) => {
-      const ang = -Math.PI / 2 + (i * 2 * Math.PI) / focus.length;
+      // A pair sits side by side, where the stage has the most room.
+      const ang = (focus.length === 2 ? Math.PI : -Math.PI / 2) + (i * 2 * Math.PI) / focus.length;
       a.x = cx + rInner * Math.cos(ang);
       a.y = cy + rInner * Math.sin(ang);
       a.r = Math.max(compact ? 18 : 26, rBody(a.count));
@@ -371,7 +372,7 @@ title: Research Map
   function render(animate) {
     view = computeScope();
     const { anchors, inScope } = view;
-    const dotR = scope.level === 'root' ? (view.compact ? 6 : 7.5) : 10;
+    const dotR = !scope ? (view.compact ? 6 : 7.5) : 10;
 
     // Each paper's target is the weighted centroid of every visible anchor it
     // belongs to: papers in one category cluster on it, bridging papers settle
@@ -406,7 +407,7 @@ title: Research Map
       .force('collide', d3.forceCollide(d => d.r + 2.5).iterations(2))
       .alpha(animate ? 1 : 0.6).restart();
 
-    hint.textContent = scope.level === 'root'
+    hint.textContent = !scope
       ? 'Each dot is a paper, colored by every theme it advances. Gold rings mark award-winning work.'
       : view.compact ? '' : 'Outer circles show where these papers also belong. Click empty space or press Esc to zoom out.';
   }
@@ -420,7 +421,6 @@ title: Research Map
       .attr('tabindex', 0).attr('role', 'button')
       .attr('transform', a => `translate(${a.x},${a.y})`).style('opacity', 0);
     enter.append('circle').attr('class', 'body');
-    enter.append('text').attr('class', 'label');
 
     const all = enter.merge(sel);
     all.attr('aria-label', a => `${a.label}, ${a.count} papers`)
@@ -438,7 +438,14 @@ title: Research Map
       .attr('stroke-dasharray', a => a.kind === 'portal' ? '3 3' : null)
       .attr('stroke-width', 1.5);
 
-    all.select('text.label').each(function (a) {
+    const lsel = labelLayer.selectAll('g.alabel').data(anchors, a => a.key);
+    lsel.exit().transition(t).style('opacity', 0).remove();
+    const lenter = lsel.enter().append('g').attr('class', 'alabel')
+      .attr('transform', a => `translate(${a.x},${a.y})`).style('opacity', 0);
+    lenter.append('text');
+    const lall = lenter.merge(lsel);
+    lall.transition(t).style('opacity', 1).attr('transform', a => `translate(${a.x},${a.y})`);
+    lall.select('text').each(function (a) {
       const text = d3.select(this).text(null)
         .attr('fill', d3.color(a.color).brighter(a.kind === 'focus' ? 1.1 : 0.7))
         .attr('font-size', a.kind === 'focus' && !view.compact ? 13 : 11)
@@ -546,12 +553,9 @@ title: Research Map
   // ---- Side panel ---------------------------------------------------------
 
   function drawCrumbs() {
-    const parts = [{ label: 'All research', nav: { level: 'root' } }];
-    if (scope.level === 'theme') parts.push({ label: themes.find(t => t.id === scope.id).label });
-    if (scope.level === 'topic') {
-      const t = topics.get(scope.id);
-      parts.push({ label: t.theme.label, nav: { level: 'theme', id: t.theme.id } }, { label: t.label });
-    }
+    const parts = [];
+    for (let n = scope; n; n = n.parent) parts.unshift({ label: n.label, nav: n });
+    parts.unshift({ label: 'All research', nav: null });
     crumbs.innerHTML = '';
     parts.forEach((pt, i) => {
       if (i) crumbs.append('›');
@@ -569,21 +573,21 @@ title: Research Map
     let kicker = '', kc = null, title, statement = '', blurb, groups, area;
     const countIn = a => shown.filter(a.has).length;
 
-    if (scope.level === 'root') {
+    if (!scope) {
       title = 'All research';
       area = 'any of these areas';
       groups = focus;
       blurb = 'Pick a theme to explore, or click any dot to see a paper.';
-    } else if (scope.level === 'theme') {
-      const th = themes.find(t => t.id === scope.id);
-      kicker = 'Theme'; kc = th.color; title = th.label; statement = th.blurb || ''; area = th.label;
-      groups = focus;
-      blurb = 'Topics:';
     } else {
-      const t = topics.get(scope.id);
-      kicker = t.theme.label; kc = t.theme.color; title = t.label; area = t.label;
-      groups = portals.filter(a => countIn(a) > 0);
-      blurb = groups.length ? `${shown.length} papers. These papers also connect to:` : `${shown.length} papers.`;
+      kicker = scope.parent ? scope.parent.label : 'Theme'; kc = scope.color;
+      title = scope.label; statement = scope.blurb || ''; area = scope.label;
+      if (scope.children.length) {
+        groups = focus;
+        blurb = scope.depth === 1 ? 'Topics:' : 'Subtopics:';
+      } else {
+        groups = portals.filter(a => countIn(a) > 0);
+        blurb = groups.length ? `${shown.length} papers. These papers also connect to:` : `${shown.length} papers.`;
+      }
     }
 
     head.innerHTML = (kicker ? `<p class="kicker" style="--c:${kc}">${esc(kicker)}</p>` : '') +
@@ -612,10 +616,11 @@ title: Research Map
         (p.award ? `<span class="award">&#9733; ${esc(p.award)}</span>` : '') + '<div class="chips"></div>';
       const box = card.querySelector('.chips');
       p.topics.forEach(id => {
-        const t = topics.get(id);
-        const here = scope.level === 'topic' && scope.id === id;
-        const c = chip(t.label, t.theme.color, null, here ? null : () => go({ level: 'topic', id }));
+        const t = nodes.get(id);
+        const here = scope === t;
+        const c = chip(t.label, t.color, null, here ? null : () => go(t));
         if (here) c.classList.add('here');
+        c.title = path(t);
         box.append(c);
       });
       card.addEventListener('mouseenter', () => drawLinks(p));
@@ -636,6 +641,11 @@ title: Research Map
 
   // ---- Helpers ------------------------------------------------------------
 
+  function path(n) {
+    const out = [];
+    for (; n; n = n.parent) out.unshift(n.label);
+    return out.join(' › ');
+  }
   function matches(p) {
     if (!filterText) return true;
     return (p.title + ' ' + p.authors + ' ' + p.venue).toLowerCase().includes(filterText);
