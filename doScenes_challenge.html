@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>doScenes Instructed Driving Challenge</title>
+    <title>doScenes & doPlan Instructed Driving Challenges</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -698,7 +698,7 @@
     <nav class="navbar">
         <div class="logo">
             <div class="logo-icon">DS</div>
-            <span>doScenes Instructed Driving Challenge</span>
+            <span>doScenes &amp; doPlan Instructed Driving Challenges</span>
         </div>
         <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="challenge-nav">
             <span></span>
@@ -713,12 +713,14 @@
     </nav>
 
     <section class="hero">
-        <span class="badge">Trajectory Prediction + Natural Language</span>
+        <span class="badge">Trajectory Prediction &amp; Planning + Natural Language</span>
         <p class="hero-subtitle" style="font-weight: 600; color: var(--ink);">Mi3 Lab presents</p>
-        <h1>doScenes Instructed Driving Challenge</h1>
+        <h1>doScenes &amp; doPlan Instructed Driving Challenges</h1>
         <p class="hero-subtitle">
-            A benchmark for instruction-conditioned trajectory prediction. The doScenes dataset extends nuScenes with
-            human-authored language describing intended maneuvers, enabling models to use driver intent as privileged input.
+            Two companion benchmarks for language-conditioned driving. <strong>doScenes</strong> extends nuScenes with
+            human-authored instructions describing intended maneuvers for short-horizon trajectory prediction.
+            <strong>doPlan</strong> extends this to variable-horizon, multi-stage planning, where a sequence of language
+            instructions guides the ego vehicle through a longer route.
         </p>
         <div class="hero-buttons">
             <a href="#submission" class="btn-primary">Submit Results</a>
@@ -751,16 +753,21 @@
 
                 <div class="section-content">
                     <p>
-                        The doScenes Instructed Driving Challenge evaluates whether natural language instructions can improve
-                        trajectory prediction for autonomous driving. Traditional trajectory prediction methods on datasets
-                        such as nuScenes rely on historical motion and scene context, yet human drivers often know their
-                        intended maneuver before executing it. The doScenes dataset augments nuScenes with human-authored
-                        natural language instructions describing upcoming driving maneuvers, enabling models to incorporate
-                        this privileged information.
+                        The doScenes and doPlan Instructed Driving Challenges share a single research premise:
+                        natural language instructions carry driver intent that scene context alone cannot recover, and
+                        models that condition on this intent should outperform history-only baselines. The two
+                        challenges differ in horizon and in task.
+                    </p>
+                    <p>
+                        <strong>doScenes</strong> targets short-horizon <em>trajectory prediction</em> (6-second ego
+                        rollouts) with a single human-authored instruction describing the intended maneuver.
+                        <strong>doPlan</strong> targets <em>variable-horizon, multi-stage planning</em>, where a
+                        sequence of instructions guides the ego vehicle through a longer route. Together they probe the
+                        same question &mdash; whether language is actionable for driving &mdash; at complementary scales.
                     </p>
                     <div class="quote-box">
-                        Can models that incorporate text descriptions of intended maneuvers achieve better prediction accuracy
-                        than state-of-the-art history-only methods?
+                        Can models that incorporate text descriptions of intended maneuvers achieve better prediction and
+                        planning accuracy than state-of-the-art history-only methods?
                     </div>
 
                     <p>
@@ -782,7 +789,9 @@
                         challenges models to condition on meaning rather than surface form.
                     </p>
 
-                    <h3>Task Definition</h3>
+                    <h3>Task Definitions</h3>
+
+                    <h4>doScenes &mdash; Instructed Trajectory Prediction</h4>
                     <p><strong>Participants are given:</strong></p>
                     <ul>
                         <li>Visual scene input from permitted nuScenes cameras</li>
@@ -795,6 +804,31 @@
                         trajectory for the next 6 seconds, sampled at 2 Hz for 12 future timesteps. Leaderboard evaluation uses
                         single-shot prediction per sample; sliding-window evaluation is not used for official scoring.
                     </p>
+
+                    <h4>doPlan &mdash; Multi-Stage Instructed Planning</h4>
+                    <p>
+                        doPlan extends the doScenes setup to <strong>variable-horizon, multi-stage planning</strong>.
+                        Instead of a single instruction and a fixed 6-second window, each sample provides a sequence of
+                        language instructions that correspond to successive route stages of unequal length. Models must
+                        plan an ego trajectory that completes each stage in order while remaining consistent with the
+                        instruction for that stage.
+                    </p>
+                    <p><strong>Participants are given:</strong></p>
+                    <ul>
+                        <li>Visual scene input from permitted nuScenes cameras</li>
+                        <li>Historical trajectory information at the route start</li>
+                        <li>High-definition map data covering the full planned route</li>
+                        <li>An ordered sequence of natural language instructions, one per route stage</li>
+                    </ul>
+                    <p>
+                        The task is open-loop and ego-centric: models produce a single planned trajectory per sample,
+                        scored end-to-end against the ground-truth route. Per-stage breakdowns are reported alongside the
+                        overall score. Full dataset and protocol details are in the
+                        <a href="https://arxiv.org/abs/2609.38028" target="_blank" rel="noopener">doPlan paper</a>;
+                        leaderboard details will be posted here when the doPlan leaderboard opens.
+                    </p>
+
+                    <h4>Evaluation Setup (both tasks)</h4>
                     <p>
                         Evaluation is open-loop: models receive ground-truth history at inference time, and predicted trajectories
                         are not fed back into the model for rollout or closed-loop scoring. The key research question is whether
@@ -838,7 +872,13 @@
                         <li><strong>Quantify the instruction benefit:</strong> Measure the gap between history-only and instruction-conditioned prediction, providing motivation for human-in-the-loop autonomy systems.</li>
                         <li><strong>Build community:</strong> Foster collaboration between the computer vision, NLP, and autonomous driving research communities.</li>
                     </ol>
-                    <h2 id="leaderboard">Leaderboard</h2>
+                    <h2 id="leaderboard">Leaderboards</h2>
+                    <p>
+                        The <strong>doScenes leaderboard</strong> below is active and accepting submissions. A separate
+                        <strong>doPlan leaderboard</strong> will open ahead of the IEEE IV 2027 iteration; details will be posted here once available.
+                    </p>
+
+                    <h3>doScenes Leaderboard</h3>
                     <p>Test-set leaderboard for instruction-conditioned trajectory prediction. Entries are ranked by ADE; paper baselines appear at the bottom for reference. The <strong>Track</strong> column records the input modalities used in each submission.</p>
                     <div class="callout">
                         <strong>Leaderboard protocol update:</strong> The nuScenes v1.0-test split contains approximately
