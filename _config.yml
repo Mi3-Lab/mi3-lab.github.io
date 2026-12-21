@@ -35,5 +35,7 @@ navigation:
     url: /prospective
   - title: Events, Highlights, & Gallery
     url: /gallery
+  - title: doScenes & doPlan Challenges
+    url: /doScenes_challenge
   - title: CivicProgress Challenge
     url: /civic-progress
